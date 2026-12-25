@@ -1,0 +1,3895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="行测词库">
+<title>行测逻辑填空积累手册（v1224 护眼卡片+二维码同步版）</title>
+<style>
+  :root {
+    /* 默认：护眼豆沙绿主题 */
+    --primary: #2d6a4f;
+    --primary-hover: #245640;
+    --primary-light: #e2f1e5;
+    --header-bg: linear-gradient(135deg, #1b4332, #2d6a4f);
+    --section-title: #1b4332;
+    --bg: #dfeee0;
+    --card-bg: #f4faf4;
+    --toolbar-bg: rgba(244, 250, 244, 0.96);
+    --input-bg: #fbfefb;
+    --btn-bg: #fbfefb;
+    --cat-bg: #e4f0e5;
+    --text: #1f2e24;
+    --text-muted: #4c6454;
+    --border: #c5dcc7;
+    --idiom-color: #a63228;
+    --pos-bg: #d4edd9;
+    --pos-text: #165b33;
+    --neg-bg: #f9dede;
+    --neg-text: #922323;
+    --neu-bg: #d9edf7;
+    --neu-text: #125275;
+    --dup-bg: #fdf0e1;
+    --dup-text: #c2510a;
+    --dup-border: #f0b87d;
+    --new-bg: #efeafd;
+    --new-text: #5f2eb5;
+    --new-border: #c3b3f3;
+    --tip-bg: #f6f2db;
+    --tip-border: #cfa42a;
+    --tip-text: #664912;
+    --ok-bg: #d8f3dc;
+    --ok-border: #2d6a4f;
+    --ok-text: #1b4332;
+    --err-bg: #fde2e2;
+    --err-border: #c92a2a;
+    --err-text: #7f1d1d;
+    --modal-backdrop: rgba(15, 28, 20, 0.55);
+  }
+
+  /* 护眼羊皮纸（暖米黄）主题 */
+  body.theme-sepia {
+    --primary: #8c5a2b;
+    --primary-hover: #734820;
+    --primary-light: #f3e8d6;
+    --header-bg: linear-gradient(135deg, #5c3d21, #8c5a2b);
+    --section-title: #5c3d21;
+    --bg: #f2ebd9;
+    --card-bg: #faf6eb;
+    --toolbar-bg: rgba(250, 246, 235, 0.96);
+    --input-bg: #fffdf7;
+    --btn-bg: #fffdf7;
+    --cat-bg: #ede4cf;
+    --text: #33291f;
+    --text-muted: #6e5f4f;
+    --border: #dfd3ba;
+    --idiom-color: #a33327;
+    --tip-bg: #f5ebd0;
+    --tip-border: #c9972c;
+    --tip-text: #5e4110;
+    --ok-bg: #e1f0dc;
+    --ok-border: #3a7d44;
+    --ok-text: #1f4d27;
+    --err-bg: #f9dede;
+    --err-border: #b83227;
+    --err-text: #7a1c15;
+  }
+
+  /* 夜间低蓝光深色护眼主题 */
+  body.theme-dark {
+    --primary: #52b788;
+    --primary-hover: #40916c;
+    --primary-light: #1e352a;
+    --header-bg: linear-gradient(135deg, #11241b, #1b3a2b);
+    --section-title: #74c69d;
+    --bg: #151c18;
+    --card-bg: #1d2621;
+    --toolbar-bg: rgba(29, 38, 33, 0.96);
+    --input-bg: #25302a;
+    --btn-bg: #25302a;
+    --cat-bg: #2a3730;
+    --text: #dce6df;
+    --text-muted: #94a89b;
+    --border: #2f3f36;
+    --idiom-color: #f28482;
+    --pos-bg: #1c3b29;
+    --pos-text: #86efac;
+    --neg-bg: #421f22;
+    --neg-text: #fca5a5;
+    --neu-bg: #193545;
+    --neu-text: #7dd3fc;
+    --dup-bg: #432818;
+    --dup-text: #fdba74;
+    --dup-border: #9a5226;
+    --new-bg: #2c2142;
+    --new-text: #d8b4fe;
+    --new-border: #6d47a6;
+    --tip-bg: #2b281a;
+    --tip-border: #b58d24;
+    --tip-text: #e6d5a3;
+    --ok-bg: #173324;
+    --ok-border: #52b788;
+    --ok-text: #a7f3d0;
+    --err-bg: #3d1c20;
+    --err-border: #e05a5a;
+    --err-text: #fecaca;
+    --modal-backdrop: rgba(0, 0, 0, 0.72);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+    margin: 0;
+    padding: 0 0 60px 0;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  /* Header */
+  header {
+    background: var(--header-bg);
+    color: #fff;
+    padding: 22px 18px 18px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  header h1 { margin: 0 0 6px 0; font-size: 1.5rem; letter-spacing: 0.4px; }
+  header p { margin: 0 0 14px 0; opacity: 0.92; font-size: 0.9rem; }
+
+  /* Top Mode Switcher Tabs */
+  .mode-tabs {
+    display: inline-flex;
+    background: rgba(255,255,255,0.16);
+    padding: 4px;
+    border-radius: 999px;
+    gap: 4px;
+  }
+  .mode-tab {
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.88);
+    padding: 7px 18px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mode-tab.active {
+    background: #fff;
+    color: #1b4332;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  body.theme-sepia .mode-tab.active { color: #5c3d21; }
+  body.theme-dark .mode-tab.active { background: #52b788; color: #0f1c15; }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--toolbar-bg);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .toolbar-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .toolbar-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-box {
+    flex: 1 1 220px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    border-radius: 20px;
+    font-size: 0.93rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box:focus { border-color: var(--primary); }
+  .action-btns, .filter-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  .btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: var(--btn-bg);
+    color: var(--text);
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .btn:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+  .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-dup { border-color: var(--dup-border); color: var(--dup-text); background: var(--dup-bg); font-weight: 600; }
+  .btn-dup.active { background: var(--dup-text); border-color: var(--dup-text); color: #fff; }
+  .btn-new { border-color: var(--new-border); color: var(--new-text); background: var(--new-bg); font-weight: 600; }
+  .btn-new.active { background: var(--new-text); border-color: var(--new-text); color: #fff; }
+  .btn-toggle { background: var(--tip-bg); border-color: var(--tip-border); color: var(--tip-text); font-weight: 600; }
+  .btn-toggle.active { background: #d97706; border-color: #d97706; color: #fff; }
+  .btn-theme { background: var(--primary-light); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+  .btn-primary-solid {
+    background: var(--primary);
+    color: #fff;
+    border: 1px solid var(--primary);
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-primary-solid:hover { background: var(--primary-hover); }
+
+  .container { max-width: 1020px; margin: 20px auto; padding: 0 16px; }
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+  h2.section-title {
+    color: var(--section-title);
+    font-size: 1.18rem;
+    margin: 24px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--primary);
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 8px;
+  }
+  .card-title { font-size: 1.06rem; font-weight: 700; color: var(--text); }
+  .card-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .card-cat { font-size: 0.75rem; color: var(--text-muted); background: var(--cat-bg); padding: 2px 8px; border-radius: 10px; }
+  .badge-dup { font-size: 0.73rem; color: var(--dup-text); background: var(--dup-bg); border: 1px solid var(--dup-border); padding: 1px 8px; border-radius: 10px; font-weight: 600; }
+  .badge-new { font-size: 0.73rem; color: var(--new-text); background: var(--new-bg); border: 1px solid var(--new-border); padding: 1px 8px; border-radius: 10px; font-weight: 600; }
+  .badge-mastered { font-size: 0.72rem; color: var(--ok-text); background: var(--ok-bg); padding: 1px 7px; border-radius: 4px; font-weight: 600; margin-left: 4px; }
+
+  .idiom-list { list-style: none; margin: 0; padding: 0; }
+  .idiom-list li { margin-bottom: 8px; padding-left: 14px; position: relative; }
+  .idiom-list li::before {
+    content: "•";
+    color: var(--primary);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+  }
+  .idiom-name { font-weight: 700; color: var(--idiom-color); font-size: 1.02rem; }
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 1px 7px;
+    border-radius: 4px;
+    margin: 0 5px;
+    font-weight: 600;
+    vertical-align: middle;
+  }
+  .tag-pos { background: var(--pos-bg); color: var(--pos-text); }
+  .tag-neg { background: var(--neg-bg); color: var(--neg-text); }
+  .tag-neu { background: var(--neu-bg); color: var(--neu-text); }
+  .tag-dup { background: var(--dup-bg); color: var(--dup-text); border: 1px solid var(--dup-border); }
+
+  .desc-text { cursor: pointer; }
+  .mnemonic {
+    background: var(--tip-bg);
+    border-left: 4px solid var(--tip-border);
+    color: var(--tip-text);
+    padding: 9px 14px;
+    border-radius: 0 6px 6px 0;
+    margin-top: 10px;
+    font-size: 0.93rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  body.quiz-mode .mnemonic .answer-text,
+  body.quiz-mode .desc-text {
+    filter: blur(5px);
+    background: rgba(113, 63, 18, 0.08);
+    border-radius: 3px;
+    transition: filter 0.2s;
+  }
+  body.quiz-mode .mnemonic.revealed .answer-text,
+  body.quiz-mode .mnemonic:hover .answer-text,
+  body.quiz-mode .desc-text.revealed,
+  body.quiz-mode .desc-text:hover {
+    filter: none;
+    background: transparent;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    display: none;
+  }
+
+  /* ==================== 卡片复习模式样式 ==================== */
+  .view-hidden { display: none !important; }
+  .study-wrap { max-width: 760px; margin: 18px auto; padding: 0 14px; }
+
+  /* Dashboard Stats Grid */
+  .dash-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .dash-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .dash-num { font-size: 1.35rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
+  .dash-num.warn { color: var(--dup-text); }
+  .dash-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+  /* Setup Panel */
+  .setup-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .setup-row { margin-bottom: 16px; }
+  .setup-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 7px; }
+  .pill {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--btn-bg);
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill:hover { border-color: var(--primary); color: var(--primary); }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
+
+  .setup-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+
+  /* Active Quiz Card */
+  .quiz-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+  .progress-track {
+    width: 100%;
+    height: 7px;
+    background: var(--cat-bg);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .flashcard {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  }
+  .q-type-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .q-type-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  .q-retry-badge {
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--dup-bg);
+    color: var(--dup-text);
+    border: 1px solid var(--dup-border);
+  }
+  .q-stem-word {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--idiom-color);
+    letter-spacing: 3px;
+    margin: 12px 0 6px;
+  }
+  .q-stem-sub {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+  .q-stem-def {
+    background: var(--cat-bg);
+    border-left: 4px solid var(--primary);
+    padding: 14px 16px;
+    border-radius: 0 10px 10px 0;
+    font-size: 1.03rem;
+    color: var(--text);
+    margin: 10px 0 18px;
+    line-height: 1.7;
+  }
+  .hint-box {
+    display: none;
+    background: var(--tip-bg);
+    border: 1px dashed var(--tip-border);
+    color: var(--tip-text);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  /* Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--input-bg);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    color: var(--text);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-key {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--cat-bg);
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .opt-body { flex: 1; }
+  .opt-word-main { font-size: 1.08rem; font-weight: 700; letter-spacing: 1px; }
+  .opt-reveal-note {
+    display: block;
+    font-size: 0.82rem;
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px dashed rgba(0,0,0,0.12);
+    opacity: 0.92;
+  }
+  body.theme-dark .opt-reveal-note { border-top-color: rgba(255,255,255,0.15); }
+
+  .opt-btn.opt-correct {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+  .opt-btn.opt-correct .opt-key { background: var(--ok-border); color: #fff; }
+  .opt-btn.opt-wrong {
+    background: var(--err-bg);
+    border-color: var(--err-border);
+    color: var(--err-text);
+  }
+  .opt-btn.opt-wrong .opt-key { background: var(--err-border); color: #fff; }
+  .opt-btn.opt-dim { opacity: 0.62; }
+
+  /* Aux & Feedback */
+  .quiz-aux-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .review-panel {
+    display: none;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border);
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .review-next-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  /* Summary Screen */
+  .summary-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 20px;
+    text-align: center;
+  }
+  .summary-score { font-size: 2.4rem; font-weight: 800; color: var(--primary); margin: 8px 0; }
+  .summary-wrong-list {
+    text-align: left;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 16px 0;
+    max-height: 240px;
+    overflow-y: auto;
+  }
+
+  /* Sync Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: var(--modal-backdrop);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    max-width: 520px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+  }
+  .modal-box h3 { margin: 0 0 8px 0; color: var(--text); font-size: 1.12rem; }
+  .modal-box p { margin: 0 0 12px 0; font-size: 0.86rem; color: var(--text-muted); }
+  .sync-textarea {
+    width: 100%;
+    height: 92px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: monospace;
+    font-size: 0.8rem;
+    resize: vertical;
+  }
+  .modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+
+
+  /* QR Sync Modal Enhancements */
+  .qr-box-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 10px 0 12px;
+  }
+  .qr-box-wrap canvas {
+    display: block;
+    max-width: 210px;
+    width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+  .qr-hint {
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: #475569;
+    text-align: center;
+    line-height: 1.45;
+  }
+  .sync-url-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .sync-url-input {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 0.8rem;
+    outline: none;
+  }
+  .sync-url-input:focus { border-color: var(--primary); }
+  .sync-short-input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: monospace;
+    font-size: 0.82rem;
+    outline: none;
+  }
+  .sync-short-input:focus { border-color: var(--primary); }
+  .toast-banner {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    z-index: 999;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast-banner.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 640px) {
+    header { padding: 18px 12px 14px; }
+    header h1 { font-size: 1.28rem; }
+    .dash-grid { grid-template-columns: repeat(2, 1fr); }
+    .q-stem-word { font-size: 1.65rem; }
+    .flashcard { padding: 18px 14px; }
+    .opt-btn { padding: 12px; font-size: 0.92rem; }
+  }
+
+  @media print {
+    .toolbar, .mode-tabs, #studyView, .modal-overlay { display: none !important; }
+    #listView { display: block !important; }
+    body { background: #fff; padding: 0; font-size: 12.5px; }
+    header { background: #1b4332 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; box-shadow: none; }
+    .card { break-inside: avoid; page-break-inside: avoid; box-shadow: none; border: 1px solid #cbd5e1; }
+    .tag, .badge-dup, .badge-new, .mnemonic { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body.quiz-mode .mnemonic .answer-text,
+    body.quiz-mode .desc-text { filter: none !important; background: transparent !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>行测逻辑填空积累手册（v1224）</h1>
+  <p>累计整合 57 组 · 131 核心词条 ｜ 内置 72 个行测高频干扰词</p>
+  <div class="mode-tabs">
+    <button class="mode-tab active" id="tabList" onclick="switchView('list')">📖 列表复习</button>
+    <button class="mode-tab" id="tabStudy" onclick="switchView('study')">🃏 卡片刷题</button>
+  </div>
+</header>
+
+<!-- 全局快捷工具栏 -->
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="toolbar-top">
+      <input type="text" id="searchInput" class="search-box" placeholder="搜索成语、实词、释义、搭配或口诀（如：差距、模仿、对象）...">
+      <div class="action-btns">
+        <button class="btn btn-theme" id="themeToggle">🌿 护眼绿</button>
+        <button class="btn" id="syncBtn" onclick="openSyncModal()">📱 扫码同步</button>
+        <button class="btn btn-toggle" id="quizToggle">👁️ 背诵遮罩：关</button>
+        <button class="btn" id="printBtn" onclick="window.print()">🖨️ 打印</button>
+      </div>
+    </div>
+    <div class="filter-btns" id="filterBtns">
+      <button class="btn active" data-cat="all">全部 (57组)</button>
+      <button class="btn" data-cat="错误失衡">错误与失衡</button>
+      <button class="btn" data-cat="态度作风">态度与作风</button>
+      <button class="btn" data-cat="政策作为">政策与作为</button>
+      <button class="btn" data-cat="发展数量">发展与数量</button>
+      <button class="btn" data-cat="对象语境">对象与语境</button>
+      <button class="btn" data-cat="文艺创意">文艺与创意</button>
+      <button class="btn btn-new" data-cat="__new__">🆕 12/23新增</button>
+      <button class="btn btn-dup" data-cat="__dup__">⭐ 重复高频</button>
+      <button class="btn btn-dup" data-cat="__wrong__">❌ 我的错题</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 视图一：列表复习模式 ==================== -->
+<div id="listView" class="container">
+  <div class="stats-bar">
+    <span id="countText">共显示 57 组高频辨析</span>
+    <span>提示：点击顶部「🃏 卡片刷题」可像背单词一样自测</span>
+  </div>
+  <div id="contentArea"></div>
+  <div class="empty-state" id="emptyState">未找到匹配的词语，请尝试其他关键词或切换分类。</div>
+</div>
+
+<!-- ==================== 视图二：卡片刷题模式 ==================== -->
+<div id="studyView" class="study-wrap view-hidden">
+  <!-- 顶部学习统计面板 -->
+  <div class="dash-grid">
+    <div class="dash-box">
+      <div class="dash-num" id="statMastered">0</div>
+      <div class="dash-label">已掌握词 / 131</div>
+    </div>
+    <div class="dash-box">
+      <div class="dash-num warn" id="statWrong">0</div>
+      <div class="dash-label">错题本待消灭</div>
+    </div>
+    <div class="dash-box">
+      <div class="dash-num" id="statToday">0</div>
+      <div class="dash-label">今日已刷题数</div>
+    </div>
+    <div class="dash-box">
+      <div class="dash-num" id="statDays">0</div>
+      <div class="dash-label">累计打卡天数</div>
+    </div>
+  </div>
+
+  <!-- 1. 开刷设置页 -->
+  <div id="studySetup" class="setup-card">
+    <div class="setup-row">
+      <span class="setup-label">1. 选择复习范围</span>
+      <div class="pill-group" id="scopePills">
+        <button class="pill active" data-val="all">全部词库 (57组)</button>
+        <button class="pill" data-val="unmastered">未掌握优先</button>
+        <button class="pill" data-val="wrong">❌ 仅刷错题本</button>
+        <button class="pill" data-val="__new__">🆕 12/23今日新增</button>
+        <button class="pill" data-val="__dup__">⭐ 重复高频词</button>
+        <button class="pill" data-val="错误失衡">错误与失衡</button>
+        <button class="pill" data-val="态度作风">态度与作风</button>
+        <button class="pill" data-val="政策作为">政策与作为</button>
+        <button class="pill" data-val="发展数量">发展与数量</button>
+        <button class="pill" data-val="对象语境">对象与语境</button>
+        <button class="pill" data-val="文艺创意">文艺与创意</button>
+      </div>
+    </div>
+
+    <div class="setup-row">
+      <span class="setup-label">2. 本轮目标组数（系统自动优先推送：错题 → 未学新组 → 久未复习组）</span>
+      <div class="pill-group" id="groupLimitPills">
+        <button class="pill" data-val="5">5 组（轻度打卡）</button>
+        <button class="pill active" data-val="10">10 组（每日推荐）</button>
+        <button class="pill" data-val="15">15 组（进阶强化）</button>
+        <button class="pill" data-val="20">20 组（高强度）</button>
+        <button class="pill" data-val="999">全部刷完</button>
+      </div>
+    </div>
+
+    <div class="setup-row">
+      <span class="setup-label">3. 题型方向</span>
+      <div class="pill-group" id="qModePills">
+        <button class="pill active" data-val="mixed">🎲 两种随机混考（推荐）</button>
+        <button class="pill" data-val="word2def">🔤 仅看词选释义</button>
+        <button class="pill" data-val="def2word">📝 仅看释义选词</button>
+      </div>
+    </div>
+
+    <div class="setup-row">
+      <span class="setup-label">4. 干扰项难度</span>
+      <div class="pill-group" id="diffPills">
+        <button class="pill active" data-val="smart">🔥 同组易混 + 行测真题高频干扰（推荐）</button>
+        <button class="pill" data-val="random">🌱 全库随机抽选（入门）</button>
+      </div>
+    </div>
+
+    <div class="setup-footer">
+      <span id="setupPreview" style="font-size:0.86rem;color:var(--text-muted);">预计本轮抽取约 10 组词条</span>
+      <button class="btn-primary-solid" onclick="startStudySession()">🚀 开始卡片刷题</button>
+    </div>
+  </div>
+
+  <!-- 2. 答题卡片页 -->
+  <div id="studyQuiz" class="view-hidden">
+    <div class="quiz-topbar">
+      <button class="btn" onclick="exitStudySession()">← 返回设置</button>
+      <span id="quizProgressText">进度 1 / 20</span>
+      <span id="quizAccText">正确率 100% ｜ 待重刷 0</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="flashcard">
+      <div class="q-type-row">
+        <span class="q-type-badge" id="qTypeBadge">看词选释义</span>
+        <span class="q-retry-badge view-hidden" id="qRetryBadge">🔁 错题回炉重刷</span>
+      </div>
+
+      <div id="qStemArea"></div>
+      <div class="hint-box" id="hintBox"></div>
+      <div class="options-list" id="optionsList"></div>
+
+      <div class="quiz-aux-bar" id="auxBar">
+        <button class="btn" onclick="showHint()">💡 提示一下</button>
+        <button class="btn btn-dup" onclick="giveUpQuestion()">😵 不认识 / 直接看答案</button>
+      </div>
+
+      <div class="review-panel" id="reviewPanel">
+        <div id="reviewDetail"></div>
+        <div class="review-next-bar">
+          <span style="font-size:0.82rem;color:var(--text-muted);" id="keyHintText">快捷键：1-4 选答案，回车/空格 下一题</span>
+          <button class="btn-primary-solid" id="nextBtn" onclick="nextQuestion()">下一题 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 结算打卡页 -->
+  <div id="studySummary" class="summary-card view-hidden">
+    <h2 style="margin:0;color:var(--section-title);">🎉 本轮卡片复习完成！</h2>
+    <div class="summary-score" id="sumAccuracy">100%</div>
+    <p id="sumMeta" style="color:var(--text-muted);font-size:0.92rem;margin:0 0 10px;"></p>
+    <div id="sumWrongWrap" class="summary-wrong-list view-hidden"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;">
+      <button class="btn-primary-solid view-hidden" id="retryWrongBtn" onclick="retrySessionWrong()">🔁 专攻本轮错题</button>
+      <button class="btn-primary-solid" onclick="startStudySession()">🚀 再刷下一轮</button>
+      <button class="btn" onclick="exitStudySession()">⚙️ 修改设置</button>
+    </div>
+  </div>
+</div>
+
+<!-- 全局提示条 -->
+<div id="toastBanner" class="toast-banner"></div>
+
+<!-- ==================== 二维码 / 短码进度同步弹窗 ==================== -->
+<div class="modal-overlay" id="syncModal" onclick="if(event.target===this) closeSyncModal()">
+  <div class="modal-box">
+    <h3>📱 扫码同步学习进度</h3>
+    <p id="syncDesc">已将进度极限压缩为短码并生成二维码（离线可用）。</p>
+
+    <div class="qr-box-wrap">
+      <canvas id="syncQrCanvas" width="210" height="210"></canvas>
+      <div class="qr-hint" id="qrHintText">手机微信或相机扫码即可同步</div>
+    </div>
+
+    <div id="hostUrlConfig" class="sync-url-row" style="display:none;">
+      <input type="text" id="customHostInput" class="sync-url-input" placeholder="选填：粘贴你的 GitHub Pages 网址，扫码可直接跳转自动同步">
+      <button class="btn" onclick="saveCustomHost()">应用网址</button>
+    </div>
+
+    <div style="margin-bottom:6px;font-size:0.8rem;color:var(--text-muted);display:flex;justify-content:space-between;">
+      <span>极简短码（约 60 字符，支持粘贴导入或扫码识别）</span>
+      <span id="codeLenBadge"></span>
+    </div>
+    <input type="text" id="syncCodeBox" class="sync-short-input" placeholder="粘贴极简短码或旧版进度码...">
+
+    <div class="modal-actions">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-theme" onclick="copySyncCode()">📋 复制短码</button>
+        <button class="btn" onclick="importSyncCode()">📥 导入进度</button>
+        <button class="btn" id="scanImgBtn" onclick="document.getElementById('qrFileInput').click()">📷 识别二维码图片</button>
+        <input type="file" id="qrFileInput" accept="image/*" style="display:none;" onchange="handleQrImageUpload(event)">
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-dup" onclick="resetAllProgress()">🗑️ 清空</button>
+        <button class="btn" onclick="closeSyncModal()">关闭</button>
+      </div>
+    </div>
+    <div id="syncMsg" style="font-size:0.82rem;margin-top:8px;color:var(--primary);min-height:18px;"></div>
+  </div>
+</div>
+
+<script>
+const data = [
+  {
+    "cat": "错误失衡",
+    "section": "一、方法错误与方向失衡",
+    "title": "1. 本末倒置 vs 背道而驰",
+    "items": [
+      {
+        "name": "本末倒置",
+        "tag": "neg",
+        "tagText": "消极",
+        "desc": "把主次、轻重颠倒了。侧重<b>优先级搞反、抓小放大</b>（如把手段当目的）。"
+      },
+      {
+        "name": "背道而驰",
+        "tag": "neg",
+        "tagText": "消极",
+        "desc": "朝相反的方向跑去。侧重<b>方向/目标完全相反</b>（如政策初衷与效果南辕北辙）。"
+      }
+    ],
+    "mnemonic": "主次轻重搞反用<b>本末倒置</b>；方向目标相反用<b>背道而驰</b>。",
+    "id": 1
+  },
+  {
+    "cat": "错误失衡",
+    "section": "一、方法错误与方向失衡",
+    "title": "2. 刻舟求剑 vs 扬汤止沸",
+    "isDup": true,
+    "items": [
+      {
+        "name": "刻舟求剑",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "静止地看问题。侧重<b>思想僵化、不知变通、方法过时</b>。"
+      },
+      {
+        "name": "扬汤止沸",
+        "tag": "neg",
+        "tagText": "贬义",
+        "dupText": "🔁 重复2次",
+        "desc": "办法不彻底，不能从根本上解决问题（反义：釜底抽薪）。侧重<b>治标不治本、临时应付</b>。"
+      }
+    ],
+    "mnemonic": "不懂变通、方法<b>过时</b>用<b>刻舟求剑</b>；治标不治本、不够<b>彻底</b>用<b>扬汤止沸</b>。",
+    "id": 2
+  },
+  {
+    "cat": "错误失衡",
+    "section": "一、方法错误与方向失衡",
+    "title": "3. 剜肉补疮 vs 扬汤止沸",
+    "isNew": true,
+    "isDup": true,
+    "items": [
+      {
+        "name": "剜肉补疮",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "挖好肉补烂疮，只顾眼前应急不惜牺牲根本制造新伤害。搭<b>生态换发展、寅吃卯粮、过度借贷</b>。"
+      },
+      {
+        "name": "扬汤止沸",
+        "tag": "neg",
+        "tagText": "贬义",
+        "dupText": "🔁 重复2次",
+        "desc": "办法不彻底、治标不治本、只能临时应付（反义：<b>釜底抽薪</b>）。"
+      }
+    ],
+    "mnemonic": "牺牲根本制造新祸用<b>剜肉补疮</b>；治标不治本临时应付用<b>扬汤止沸</b>。",
+    "id": 3
+  },
+  {
+    "cat": "错误失衡",
+    "section": "一、方法错误与方向失衡",
+    "title": "4. 畸轻畸重 vs 厚此薄彼",
+    "items": [
+      {
+        "name": "畸轻畸重",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "掌握标准不统一、缺乏尺度。侧重<b>处罚、评价、分配或执行失衡，忽轻忽重</b>（客观制度层面）。"
+      },
+      {
+        "name": "厚此薄彼",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "重视或优待这一方，轻视或冷淡那一方。侧重<b>对人/事的偏心、双重标准、区别对待</b>（主观情感倾向）。"
+      }
+    ],
+    "mnemonic": "标准失衡、忽轻忽重用<b>畸轻畸重</b>；偏心偏爱、区别对待用<b>厚此薄彼</b>。",
+    "id": 4
+  },
+  {
+    "cat": "错误失衡",
+    "section": "一、方法错误与方向失衡",
+    "title": "5. 无源之水 vs 空中楼阁",
+    "items": [
+      {
+        "name": "无源之水",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "没有源头的水（常与“无本之木”连用）。侧重<b>缺乏根本、来源或基础，难以长久存在</b>。"
+      },
+      {
+        "name": "空中楼阁",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "悬在半空中的阁楼。侧重<b>虚幻、不切实际、脱离现实的空想或规划</b>。"
+      }
+    ],
+    "mnemonic": "没有源头/根基、不能持续用<b>无源之水</b>；虚幻不实、纯属空想用<b>空中楼阁</b>。",
+    "id": 5
+  },
+  {
+    "cat": "错误失衡",
+    "section": "一、方法错误与方向失衡",
+    "title": "6. 邯郸学步 vs 亦步亦趋",
+    "items": [
+      {
+        "name": "邯郸学步",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "比喻一味模仿别人，不仅没学到本事，反而把原来的本事也丢了。侧重<b>丢掉自己的特色/原有技能</b>（两头落空）。"
+      },
+      {
+        "name": "亦步亦趋",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "由于缺乏主张或讨好，事事模仿追随别人。侧重<b>紧跟在别人后面、缺乏主见/独立性</b>，不一定丢掉原有本事。"
+      }
+    ],
+    "mnemonic": "丢了自己特色选<b>邯郸学步</b>；毫无主见紧跟别人选<b>亦步亦趋</b>。",
+    "id": 6
+  },
+  {
+    "cat": "错误失衡",
+    "section": "一、方法错误与方向失衡",
+    "title": "7. 急功近利 vs 揠苗助长",
+    "items": [
+      {
+        "name": "急功近利",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "急于求成，贪图眼前的成效和利益。侧重<b>心态/目的功利短视</b>，不顾长远。"
+      },
+      {
+        "name": "揠苗助长",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "把苗拔起以助其生长。侧重<b>违背客观规律、手段不当导致适得其反</b>，常用于教育、人才培养、政策推进。"
+      }
+    ],
+    "mnemonic": "贪眼前利益选<b>急功近利</b>；违背规律弄巧成拙选<b>揠苗助长</b>。",
+    "id": 7
+  },
+  {
+    "cat": "错误失衡",
+    "section": "一、方法错误与方向失衡",
+    "title": "8. 千篇一律 vs 一成不变 vs 固步自封",
+    "isNew": true,
+    "isDup": true,
+    "items": [
+      {
+        "name": "千篇一律",
+        "tag": "neg",
+        "tagText": "贬义",
+        "dupText": "🔁 重复2次",
+        "desc": "一千篇文章都一个样。形容形式呆板、样式雷同、缺乏个性（<b>横向对比</b>）。搭<b>文章、方案、设计、城市风貌</b>。"
+      },
+      {
+        "name": "一成不变",
+        "tag": "neu",
+        "tagText": "中性偏贬",
+        "desc": "一经形成不再改变。形容制度、模式、规律长期固定丝毫不改（<b>纵向时间</b>），常用于否定句。"
+      },
+      {
+        "name": "固步自封",
+        "tag": "neg",
+        "tagText": "贬义",
+        "dupText": "⭐🔁 重复3次",
+        "desc": "主观心态保守、安于现状、自我封闭、不求进步，强调<b>不愿接受新事物、停滞不前</b>。"
+      }
+    ],
+    "mnemonic": "大家都一个样（横向雷同）用<b>千篇一律</b>；自己关门不进步（心态保守）用<b>固步自封</b>；从头到尾不变化（纵向固化）用<b>一成不变</b>。",
+    "id": 8
+  },
+  {
+    "cat": "错误失衡",
+    "section": "一、方法错误与方向失衡",
+    "title": "9. 画地为牢（对比：固步自封）",
+    "isNew": true,
+    "isDup": true,
+    "items": [
+      {
+        "name": "画地为牢",
+        "tag": "neg",
+        "tagText": "贬义/消极",
+        "desc": "自己设定条条框框，把思维、眼界、行动局限在狭小范围不敢越界。搭<b>思维定式、条条框框、眼界、规则</b>。"
+      },
+      {
+        "name": "固步自封",
+        "tag": "neg",
+        "tagText": "贬义",
+        "dupText": "⭐🔁 重复3次",
+        "desc": "守着老一套，安于现状，不求进步。偏<b>心态保守、满足现状不愿往前走</b>。"
+      }
+    ],
+    "mnemonic": "满足现状不愿往前走用<b>固步自封</b>；自己画圈不敢往外闯用<b>画地为牢</b>（对比作茧自缚=自作自受）。",
+    "id": 9
+  },
+  {
+    "cat": "错误失衡",
+    "section": "一、方法错误与方向失衡",
+    "title": "10. 一概而论 vs 同日而语",
+    "isNew": true,
+    "items": [
+      {
+        "name": "一概而论",
+        "tag": "neg",
+        "tagText": "中性偏贬",
+        "desc": "不分性质不加区别用同一标准下结论（<b>多用于否定句</b>）。搭<b>地区差异、政策效果、群体特征</b>。"
+      },
+      {
+        "name": "同日而语",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "把相差悬殊的人或事物同等看待比较（<b>多用于否定句</b>）。搭<b>今昔对比、技术代差、实力对比</b>。"
+      }
+    ],
+    "mnemonic": "不同情况不能“一刀切”用<b>一概而论</b>；差距太大根本“没法比”用<b>同日而语</b>（对比相提并论偏主体归类）。",
+    "id": 10
+  },
+  {
+    "cat": "态度作风",
+    "section": "二、态度心态与工作作风",
+    "title": "11. 一厢情愿 vs 自以为是",
+    "items": [
+      {
+        "name": "一厢情愿",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "只是单方面的愿望，不顾对方是否同意或客观条件。侧重<b>单方面设想、关系不对等</b>。"
+      },
+      {
+        "name": "自以为是",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "总以为自己是对的。侧重<b>傲慢固执、自我评价过高、听不进他人意见</b>。"
+      }
+    ],
+    "mnemonic": "单方面设想/不顾对方用<b>一厢情愿</b>；觉得自己永远对/傲慢固执用<b>自以为是</b>。",
+    "id": 11
+  },
+  {
+    "cat": "态度作风",
+    "section": "二、态度心态与工作作风",
+    "title": "12. 目空一切 vs 固步自封",
+    "isDup": true,
+    "items": [
+      {
+        "name": "目空一切",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "什么都不放在眼里。侧重<b>态度狂妄自大、看不起别人/所有事物</b>。"
+      },
+      {
+        "name": "固步自封",
+        "tag": "neg",
+        "tagText": "贬义",
+        "dupText": "⭐🔁 重复3次",
+        "desc": "守着老一套，不求进步。侧重<b>保守僵化、安于现状、自我封闭、不愿创新</b>。"
+      }
+    ],
+    "mnemonic": "狂妄自大、看不起别人用<b>目空一切</b>；安于现状、守旧不进步用<b>固步自封</b>。",
+    "id": 12
+  },
+  {
+    "cat": "态度作风",
+    "section": "二、态度心态与工作作风",
+    "title": "13. 粗枝大叶 vs 走马观花",
+    "items": [
+      {
+        "name": "粗枝大叶",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "做事不细致、不认真，只抓大略忽略细节。侧重<b>态度马虎、粗糙、缺乏严谨性</b>。"
+      },
+      {
+        "name": "走马观花",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "粗略地观察事物。侧重<b>观察/调研/参观浮于表面、停留时间短、不深入</b>。"
+      }
+    ],
+    "mnemonic": "做事马虎不细致用<b>粗枝大叶</b>；调研考察浮于表面不深入用<b>走马观花</b>。",
+    "id": 13
+  },
+  {
+    "cat": "态度作风",
+    "section": "二、态度心态与工作作风",
+    "title": "14. 不求甚解（拓展：浮浅认知）",
+    "isNew": true,
+    "items": [
+      {
+        "name": "不求甚解",
+        "tag": "neg",
+        "tagText": "贬义/消极",
+        "desc": "原指读书重在领会大意不死抠字句；现代及行测多指学习、工作或理解事物只求大概，不肯深入钻研。搭<b>读书学习、政策领会、理论钻研</b>。"
+      }
+    ],
+    "mnemonic": "理解不透用<b>不求甚解</b>；调研走过场用<b>走马观花</b>；做事马虎用<b>粗枝大叶</b>；半途而废不深究用<b>浅尝辄止</b>；不加消化硬塞用<b>囫囵吞枣</b>。",
+    "id": 14
+  },
+  {
+    "cat": "态度作风",
+    "section": "二、态度心态与工作作风",
+    "title": "15. 按部就班 vs 按图索骥",
+    "items": [
+      {
+        "name": "按部就班",
+        "tag": "neu",
+        "tagText": "中性/看语境",
+        "desc": "按一定步骤、顺序进行；也指缺乏创新。侧重<b>循序渐进、按流程走</b>。"
+      },
+      {
+        "name": "按图索骥",
+        "tag": "neu",
+        "tagText": "中性/看语境",
+        "desc": "照画像寻好马。侧重<b>照现成的线索/标准/图纸去找或去做</b>，也可指死守教条。"
+      }
+    ],
+    "mnemonic": "<b>按步骤顺序</b>做事用<b>按部就班</b>；<b>照线索/图纸/教条</b>执行用<b>按图索骥</b>。",
+    "id": 15
+  },
+  {
+    "cat": "态度作风",
+    "section": "二、态度心态与工作作风",
+    "title": "16. 矢志不渝 vs 孜孜不倦",
+    "items": [
+      {
+        "name": "矢志不渝",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "立下誓言绝不改变。侧重<b>志向、信念、初心、决心坚定不移</b>（心志不变）。"
+      },
+      {
+        "name": "孜孜不倦",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "勤奋努力，不知疲倦。侧重<b>工作、学习、钻研的行动勤奋刻苦</b>（行动不懈）。"
+      }
+    ],
+    "mnemonic": "信念理想绝不改变用<b>矢志不渝</b>；学习工作勤奋不累用<b>孜孜不倦</b>。",
+    "id": 16
+  },
+  {
+    "cat": "态度作风",
+    "section": "二、态度心态与工作作风",
+    "title": "17. 殚精竭虑 vs 呕心沥血 vs 废寝忘食 vs 兢兢业业",
+    "items": [
+      {
+        "name": "殚精竭虑",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "使尽了精力，费尽了心思。侧重<b>费尽心思、谋划思考</b>，多用于脑力劳动、出谋划策。"
+      },
+      {
+        "name": "呕心沥血",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "程度<b>最重</b>，比喻用尽心思。侧重<b>心血付出与创作艰辛</b>，常搭配“写就、打造”。"
+      },
+      {
+        "name": "废寝忘食",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "顾不得睡觉，忘记了吃饭。侧重<b>极其专心、投入</b>，多形容学习、钻研或工作入迷。"
+      },
+      {
+        "name": "兢兢业业",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "形容做事小心谨慎，认真踏实。侧重<b>态度谨慎、踏实本分</b>，强调日常责任心，无“费尽心血”之意。"
+      }
+    ],
+    "mnemonic": "重谋划<b>殚精竭虑</b>；重创作心血<b>呕心沥血</b>；重专心忘我<b>废寝忘食</b>；重谨慎踏实<b>兢兢业业</b>。",
+    "id": 17
+  },
+  {
+    "cat": "态度作风",
+    "section": "二、态度心态与工作作风",
+    "title": "18. 求全责备 vs 吹毛求疵",
+    "isNew": true,
+    "items": [
+      {
+        "name": "求全责备",
+        "tag": "neg",
+        "tagText": "偏贬",
+        "desc": "对人对事要求十全十美、标准过高、不留余地。搭<b>创新、人才、作品、改革者</b>。"
+      },
+      {
+        "name": "吹毛求疵",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "故意挑剔别人的缺点，寻找差错。侧重<b>刻意、恶意或过度抠微小瑕疵</b>。"
+      }
+    ],
+    "mnemonic": "要求十全十美标准过高用<b>求全责备</b>；故意找茬死抠小毛病用<b>吹毛求疵</b>。",
+    "id": 18
+  },
+  {
+    "cat": "态度作风",
+    "section": "二、态度心态与工作作风",
+    "title": "19. 面面俱到 vs 滴水不漏",
+    "isNew": true,
+    "items": [
+      {
+        "name": "面面俱到",
+        "tag": "neu",
+        "tagText": "中性/双面",
+        "desc": "各方面都照顾到无遗漏。行测常考消极语境：<b>“切忌面面俱到，必须抓住重点”</b>。"
+      },
+      {
+        "name": "滴水不漏",
+        "tag": "pos",
+        "tagText": "褒义/中性",
+        "desc": "说话做事非常周密严谨、无破绽漏洞。搭<b>说话、逻辑、论证、防范、制度</b>。"
+      }
+    ],
+    "mnemonic": "什么都顾及（有时没重点）用<b>面面俱到</b>；严密无破绽抓不到漏洞用<b>滴水不漏</b>。",
+    "id": 19
+  },
+  {
+    "cat": "态度作风",
+    "section": "二、态度心态与工作作风",
+    "title": "20. 任重道远 vs 责无旁贷",
+    "isNew": true,
+    "items": [
+      {
+        "name": "任重道远",
+        "tag": "pos",
+        "tagText": "中性偏褒",
+        "desc": "担子很重路程很长，责任重大需长期艰苦奋斗。搭<b>改革、治理、建设、目标</b>。"
+      },
+      {
+        "name": "责无旁贷",
+        "tag": "pos",
+        "tagText": "褒义/中性",
+        "desc": "自己的分内责任，不能推卸给别人。搭<b>政府/企业/个人主体 + 使命/义务</b>。"
+      }
+    ],
+    "mnemonic": "任务艰巨路还长用<b>任重道远</b>；分内职责不甩锅用<b>责无旁贷</b>（对比：义不容辞偏道义，当仁不让偏主动抢干）。",
+    "id": 20
+  },
+  {
+    "cat": "态度作风",
+    "section": "二、态度心态与工作作风",
+    "title": "21. 随心所欲 vs 企及",
+    "items": [
+      {
+        "name": "随心所欲",
+        "tag": "neg",
+        "tagText": "多贬义",
+        "desc": "随着自己的意思，想要干什么就干什么。多含任性、不受约束之意，少数语境中性。"
+      },
+      {
+        "name": "企及",
+        "tag": "neu",
+        "tagText": "否定高频",
+        "desc": "盼望达到，赶上。<b>高频用法：</b>几乎总用于否定句，如“难以企及、无法企及”。"
+      }
+    ],
+    "mnemonic": "任性不受约束用<b>随心所欲</b>；难以赶上/达到（多否定句）用<b>企及</b>。",
+    "id": 21
+  },
+  {
+    "cat": "政策作为",
+    "section": "三、政策治理与积极作为",
+    "title": "22. 求真务实 vs 正本清源",
+    "items": [
+      {
+        "name": "求真务实",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "追求真理，讲究实际。侧重<b>尊重规律、脚踏实地、不务虚功</b>（反义：形式主义）。"
+      },
+      {
+        "name": "正本清源",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "从根本上整顿，从源头上清理。侧重<b>彻底清除积弊、纠偏除弊、拨乱反正</b>。"
+      }
+    ],
+    "mnemonic": "踏实做事、不搞虚的用<b>求真务实</b>；从根子上纠偏除弊用<b>正本清源</b>。",
+    "id": 22
+  },
+  {
+    "cat": "政策作为",
+    "section": "三、政策治理与积极作为",
+    "title": "23. 未雨绸缪 vs 革故鼎新",
+    "items": [
+      {
+        "name": "未雨绸缪",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "天没下雨先绑门窗。侧重<b>事前预防、提前准备、防患于未然</b>。"
+      },
+      {
+        "name": "革故鼎新",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "去掉旧的，建立新的。侧重<b>破旧立新、主动变革、彻底改革</b>。"
+      }
+    ],
+    "mnemonic": "事前预防、提前准备用<b>未雨绸缪</b>；破旧立新、彻底变革用<b>革故鼎新</b>。",
+    "id": 23
+  },
+  {
+    "cat": "政策作为",
+    "section": "三、政策治理与积极作为",
+    "title": "24. 集思广益 vs 齐头并进",
+    "items": [
+      {
+        "name": "集思广益",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "集中众人智慧，吸收有益意见。侧重<b>决策前的民主讨论、汇集智慧</b>。"
+      },
+      {
+        "name": "齐头并进",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "几件事或几方面同时进行，不分先后。侧重<b>执行中的同步推进、均衡发展</b>。"
+      }
+    ],
+    "mnemonic": "出主意、聚智慧用<b>集思广益</b>；多件事同步推进用<b>齐头并进</b>。",
+    "id": 24
+  },
+  {
+    "cat": "政策作为",
+    "section": "三、政策治理与积极作为",
+    "title": "25. 一以贯之 vs 一往无前",
+    "items": [
+      {
+        "name": "一以贯之",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "用一个根本事理贯通始末。侧重<b>连贯性、始终如一</b>（搭配思想、理念、原则、政策）。"
+      },
+      {
+        "name": "一往无前",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "一直往前，无所阻挡。侧重<b>勇猛无畏、坚定前行</b>（搭配勇气、决心、姿态、行动）。"
+      }
+    ],
+    "mnemonic": "理念原则始终如一用<b>一以贯之</b>；面对困难勇猛前行用<b>一往无前</b>。",
+    "id": 25
+  },
+  {
+    "cat": "政策作为",
+    "section": "三、政策治理与积极作为",
+    "title": "26. 掣肘（拓展辨析：vs 束缚 vs 羁绊）",
+    "items": [
+      {
+        "name": "掣肘",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "拉着别人的胳膊。侧重<b>旁人/外部因素从旁牵制、拉后腿，使人无法施展</b>。"
+      },
+      {
+        "name": "束缚",
+        "tag": "neu",
+        "tagText": "中性/贬义",
+        "desc": "侧重<b>规章制度、思想观念的捆绑与限制</b>（范围最广）。"
+      },
+      {
+        "name": "羁绊",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "侧重<b>情感、家庭或旧有关系的缠绕牵挂</b>（偏文艺/抒情）。"
+      }
+    ],
+    "mnemonic": "旁人/外部拉后腿用<b>掣肘</b>；制度/观念捆绑用<b>束缚</b>；情感关系缠绕用<b>羁绊</b>。",
+    "id": 26
+  },
+  {
+    "cat": "政策作为",
+    "section": "三、政策治理与积极作为",
+    "title": "27. 有的放矢 vs 有条不紊",
+    "items": [
+      {
+        "name": "有的放矢",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "放箭要对准靶子，比喻说话做事有针对性。侧重<b>针对性、目标明确</b>，常用于解决问题、精准施策。"
+      },
+      {
+        "name": "有条不紊",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "形容有条有理，一点不乱。侧重<b>条理性、秩序井然</b>，常用于推进工作、安排流程。"
+      }
+    ],
+    "mnemonic": "有针对性、精准施策用<b>有的放矢</b>；秩序井然、一点不乱用<b>有条不紊</b>。",
+    "id": 27
+  },
+  {
+    "cat": "政策作为",
+    "section": "三、政策治理与积极作为",
+    "title": "28. 避实击虚 vs 暗渡陈仓",
+    "items": [
+      {
+        "name": "避实击虚",
+        "tag": "pos",
+        "tagText": "中性/褒义",
+        "desc": "避开敌人的主力，找敌人的弱点进攻。侧重<b>避强击弱、找薄弱环节突破</b>。"
+      },
+      {
+        "name": "暗渡陈仓",
+        "tag": "neg",
+        "tagText": "常含贬义",
+        "desc": "用假象迷惑对方，暗中进行真正行动。侧重<b>明修暗渡、隐蔽行动</b>，现代语境常指违规操作、偷偷进行。"
+      }
+    ],
+    "mnemonic": "避强击弱找薄弱突破用<b>避实击虚</b>；假象掩护暗中操作用<b>暗渡陈仓</b>。",
+    "id": 28
+  },
+  {
+    "cat": "政策作为",
+    "section": "三、政策治理与积极作为",
+    "title": "29. 弥合 vs 填补 vs 抹平 vs 缩小（实词）",
+    "isNew": true,
+    "items": [
+      {
+        "name": "弥合",
+        "tag": "pos",
+        "tagText": "中性偏褒",
+        "desc": "使裂开或分离的两部分重新合拢。搭<b>裂痕、缝隙、分歧、隔阂、断层、数字鸿沟、创伤</b>。"
+      },
+      {
+        "name": "填补",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "把空缺的地方塞满补足（无→有、缺→满）。搭<b>空白、空缺、缺口、漏洞、赤字、短板</b>。"
+      },
+      {
+        "name": "抹平",
+        "tag": "neu",
+        "tagText": "双面",
+        "desc": "彻底拉平差异或起伏，力度强。搭<b>信息差、差距、起伏、波动、棱角</b>。"
+      },
+      {
+        "name": "缩小",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "使由大变小，程度减轻未彻底归零。搭<b>差距、范围、规模、比例、分歧、逆差</b>。"
+      }
+    ],
+    "mnemonic": "裂开隔阂用<b>弥合</b>；缺口空白用<b>填补</b>；彻底拉平信息差用<b>抹平</b>；现实城乡/贫富差距通常选<b>缩小</b>（慎选抹平）。",
+    "id": 29
+  },
+  {
+    "cat": "政策作为",
+    "section": "三、政策治理与积极作为",
+    "title": "30. 各有所长 vs 并行不悖",
+    "isNew": true,
+    "items": [
+      {
+        "name": "各有所长",
+        "tag": "pos",
+        "tagText": "中性偏褒",
+        "desc": "各自都有长处优点，优势互补。搭<b>人才、流派、方案、模式、技术</b>。"
+      },
+      {
+        "name": "并行不悖",
+        "tag": "pos",
+        "tagText": "中性偏褒",
+        "desc": "同时进行互不冲突矛盾（书面正式）。搭<b>原则、理念、目标、保护与发展、效率与公平</b>。"
+      }
+    ],
+    "mnemonic": "各有优点各有所擅用<b>各有所长</b>；同时推进互不冲突用<b>并行不悖</b>（对比：齐头并进重同步节奏；背道而驰为反义）。",
+    "id": 30
+  },
+  {
+    "cat": "发展数量",
+    "section": "四、发展态势、竞争与数量",
+    "title": "31. 千帆竞发 vs 龙争虎斗 vs 百舸争流 vs 日新月异",
+    "items": [
+      {
+        "name": "千帆竞发",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "侧重<b>百花齐放、竞相发展、充满生机</b>（行业/产业/各地发展势头好）。"
+      },
+      {
+        "name": "百舸争流",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "侧重<b>众多主体激烈竞争、奋勇争先、充满活力</b>（与千帆竞发近义）。"
+      },
+      {
+        "name": "龙争虎斗",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "侧重<b>双方/各方势均力敌、搏杀激烈</b>（强强对决、市场竞争、赛事）。"
+      },
+      {
+        "name": "日新月异",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "侧重<b>发展或进步极其迅速，不断出现新事物</b>（强调时间维度的快）。"
+      }
+    ],
+    "mnemonic": "共同繁荣/生机勃勃用<b>千帆竞发</b>；奋勇争先用<b>百舸争流</b>；强强对决厮杀激烈用<b>龙争虎斗</b>；更新变化快用<b>日新月异</b>。",
+    "id": 31
+  },
+  {
+    "cat": "发展数量",
+    "section": "四、发展态势、竞争与数量",
+    "title": "32. 开枝散叶 vs 兴旺发达",
+    "isNew": true,
+    "items": [
+      {
+        "name": "开枝散叶",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "由点到面向外辐射、繁衍传承、形成众多分支。搭<b>家族、产业布局、文化传播、技术推广</b>。"
+      },
+      {
+        "name": "兴旺发达",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "整体面貌繁荣兴盛、红红火火。搭<b>国家、民族、事业、经济、行业</b>。"
+      }
+    ],
+    "mnemonic": "向外长出很多分支用<b>开枝散叶</b>（常接在“落地生根”后）；整体繁荣昌盛用<b>兴旺发达</b>。",
+    "id": 32
+  },
+  {
+    "cat": "发展数量",
+    "section": "四、发展态势、竞争与数量",
+    "title": "33. 居高不下 vs 水涨船高",
+    "isNew": true,
+    "items": [
+      {
+        "name": "居高不下",
+        "tag": "neg",
+        "tagText": "偏贬/担忧",
+        "desc": "数值/价格/热度一直停留在高水平降不下来。搭<b>成本、物价、房价、投诉率、失业率</b>。"
+      },
+      {
+        "name": "水涨船高",
+        "tag": "neu",
+        "tagText": "中性双面",
+        "desc": "随所凭借的基础或条件提高而相应提高，因果联动。搭<b>收入、标准、价格、门槛、要求</b>。"
+      }
+    ],
+    "mnemonic": "一直停在高处降不下来用<b>居高不下</b>；跟着基础条件同步抬高用<b>水涨船高</b>（对比节节攀升重持续上涨过程）。",
+    "id": 33
+  },
+  {
+    "cat": "发展数量",
+    "section": "四、发展态势、竞争与数量",
+    "title": "34. 十万火急 vs 瞬息万变",
+    "isNew": true,
+    "items": [
+      {
+        "name": "十万火急",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "形容事情非常紧急、刻不容缓。搭<b>任务、形势、救援、通知</b>。"
+      },
+      {
+        "name": "瞬息万变",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "极短时间内发生无数次变化，变化极快难以预料。搭<b>市场、局势、时代、行情</b>。"
+      }
+    ],
+    "mnemonic": "火烧眉毛急着办用<b>十万火急</b>；变化太快摸不准用<b>瞬息万变</b>（区别于褒义进步的日新月异）。",
+    "id": 34
+  },
+  {
+    "cat": "发展数量",
+    "section": "四、发展态势、竞争与数量",
+    "title": "35. 扑面而来 vs 排山倒海 vs 蜂拥而至 vs 铺天盖地",
+    "items": [
+      {
+        "name": "扑面而来",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "朝着脸迎面而来。侧重<b>迎面感、气息/氛围/时代感</b>（春风、历史气息、AI浪潮）。"
+      },
+      {
+        "name": "排山倒海",
+        "tag": "pos",
+        "tagText": "中性/褒义",
+        "desc": "形容力量强盛，声势浩大。侧重<b>力量大、不可阻挡的声势</b>。"
+      },
+      {
+        "name": "蜂拥而至",
+        "tag": "neg",
+        "tagText": "多偏贬",
+        "desc": "像一窝蜂似的拥来。侧重<b>主体多为人/资本/企业</b>，带有<b>盲目、杂乱</b>色彩。"
+      },
+      {
+        "name": "铺天盖地",
+        "tag": "neu",
+        "tagText": "中性偏贬",
+        "desc": "一下子到处都是。侧重<b>范围广、数量极大、到处充斥</b>（广告、舆论、宣传、质疑）。"
+      }
+    ],
+    "mnemonic": "迎面气息<b>扑面而来</b>；强大力量<b>排山倒海</b>；人/资本乱涌<b>蜂拥而至</b>；范围广/舆论广告<b>铺天盖地</b>。",
+    "id": 35
+  },
+  {
+    "cat": "发展数量",
+    "section": "四、发展态势、竞争与数量",
+    "title": "36. 大有可为 vs 大有裨益",
+    "items": [
+      {
+        "name": "大有可为",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "事情很值得做，有发展前途。侧重<b>前景广阔、有发挥空间</b>。"
+      },
+      {
+        "name": "大有裨益",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "益处很大。侧重<b>带来很大的好处/帮助</b>（常用于“A对B大有裨益”）。"
+      }
+    ],
+    "mnemonic": "有前途、能大展身手用<b>大有可为</b>；有好处、帮助很大用<b>大有裨益</b>。",
+    "id": 36
+  },
+  {
+    "cat": "发展数量",
+    "section": "四、发展态势、竞争与数量",
+    "title": "37. 必不可少 vs 不可或缺",
+    "items": [
+      {
+        "name": "必不可少",
+        "tag": "neu",
+        "tagText": "平实",
+        "desc": "一定不能缺少。侧重<b>数量或条件上的刚需、客观必需</b>，语体偏日常。"
+      },
+      {
+        "name": "不可或缺",
+        "tag": "pos",
+        "tagText": "书面庄重",
+        "desc": "不能有一点点缺失。侧重<b>地位/作用极其重要、少一点都不行</b>。"
+      }
+    ],
+    "mnemonic": "日常刚需/条件必需用<b>必不可少</b>；书面庄重/强调关键地位“一点不能少”用<b>不可或缺</b>。",
+    "id": 37
+  },
+  {
+    "cat": "发展数量",
+    "section": "四、发展态势、竞争与数量",
+    "title": "38. 屡见不鲜 vs 不一而足",
+    "items": [
+      {
+        "name": "屡见不鲜",
+        "tag": "neu",
+        "tagText": "中性/贬义",
+        "desc": "经常看见，并不新奇。侧重<b>出现频率高、习以为常</b>。"
+      },
+      {
+        "name": "不一而足",
+        "tag": "neu",
+        "tagText": "书面",
+        "desc": "同类事物或情况很多，无法一一列举。侧重<b>种类/数量多到列举不完</b>（常置于句末）。"
+      }
+    ],
+    "mnemonic": "强调“常发生、不稀奇”用<b>屡见不鲜</b>；强调“种类多、列举不完”用<b>不一而足</b>。",
+    "id": 38
+  },
+  {
+    "cat": "发展数量",
+    "section": "四、发展态势、竞争与数量",
+    "title": "39. 不胜枚举 vs 举不胜举 vs 俯拾皆是",
+    "items": [
+      {
+        "name": "不胜枚举",
+        "tag": "neu",
+        "tagText": "书面",
+        "desc": "无法一个一个全举出来。侧重<b>举例列举不完</b>，前文常有“类似的例子”。"
+      },
+      {
+        "name": "举不胜举",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "列举也列举不完，与“不胜枚举”基本同义，强调<b>多到数不清</b>。"
+      },
+      {
+        "name": "俯拾皆是",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "只要低下头来捡取，到处都是。侧重<b>到处都是、极易获得</b>（不强调“举例”）。"
+      }
+    ],
+    "mnemonic": "语境强调“例子多”选<b>不胜枚举/举不胜举</b>；强调“随处可见、容易得到”选<b>俯拾皆是</b>。",
+    "id": 39
+  },
+  {
+    "cat": "发展数量",
+    "section": "四、发展态势、竞争与数量",
+    "title": "40. 林林总总（多且杂）",
+    "isNew": true,
+    "items": [
+      {
+        "name": "林林总总",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "形容杂乱众多，品类繁杂、各式各样。常作定语放名词前，搭<b>说法、现象、小店、诱惑</b>。"
+      }
+    ],
+    "mnemonic": "各式各样多且杂用<b>林林总总</b>（放名词前）；列举不完用<b>不一而足</b>（放句末）；满眼好东西用<b>琳琅满目</b>。",
+    "id": 40
+  },
+  {
+    "cat": "发展数量",
+    "section": "四、发展态势、竞争与数量",
+    "title": "41. 拨云见日 vs 一鸣惊人",
+    "items": [
+      {
+        "name": "拨云见日",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "拨开乌云见到太阳，比喻冲破黑暗见到光明，或消除疑云看到真相。侧重<b>消除困惑/困境，迎来明朗</b>。"
+      },
+      {
+        "name": "一鸣惊人",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "平时没有突出表现，一下子做出惊人成绩。侧重<b>平时默默无闻，突然取得巨大成就</b>。"
+      }
+    ],
+    "mnemonic": "消除疑云见真相用<b>拨云见日</b>；默默无闻突然成名用<b>一鸣惊人</b>。",
+    "id": 41
+  },
+  {
+    "cat": "对象语境",
+    "section": "五、对象搭配与语境辨析",
+    "title": "42. 琳琅满目 vs 珠围翠绕",
+    "items": [
+      {
+        "name": "琳琅满目",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "满眼都是珍贵的东西。搭配对象是<b>物</b>（书籍、商品、工艺品、艺术珍品）。"
+      },
+      {
+        "name": "珠围翠绕",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "珍珠翡翠围绕。搭配对象是<b>人</b>（装束珠光宝气、盛装女性簇拥），不能形容商品或风景。"
+      }
+    ],
+    "mnemonic": "满眼商品/书籍/艺术品用<b>琳琅满目</b>；珠光宝气/美人簇拥用<b>珠围翠绕</b>。",
+    "id": 42
+  },
+  {
+    "cat": "对象语境",
+    "section": "五、对象搭配与语境辨析",
+    "title": "43. 泥沙俱下 vs 鱼龙混杂 vs 杂乱无章",
+    "items": [
+      {
+        "name": "泥沙俱下",
+        "tag": "neg",
+        "tagText": "消极",
+        "desc": "比喻<b>好的和坏的混杂在一起</b>（用于事物、文化、行业、作品、网络信息）。"
+      },
+      {
+        "name": "鱼龙混杂",
+        "tag": "neg",
+        "tagText": "消极",
+        "desc": "比喻<b>坏人和好人混在一起</b>（侧重人员/群体成分复杂）。"
+      },
+      {
+        "name": "杂乱无章",
+        "tag": "neg",
+        "tagText": "中性偏贬",
+        "desc": "又多又乱，没有条理。侧重<b>没有秩序、没有条理</b>（不一定有好坏之分）。"
+      }
+    ],
+    "mnemonic": "事物/信息好坏都有→<b>泥沙俱下</b>；好人坏人混在一起→<b>鱼龙混杂</b>；纯粹没条理→<b>杂乱无章</b>。",
+    "id": 43
+  },
+  {
+    "cat": "对象语境",
+    "section": "五、对象搭配与语境辨析",
+    "title": "44. 刮目相看 vs 叹为观止",
+    "items": [
+      {
+        "name": "刮目相看",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "别人已有进步，不能再用老眼光看。侧重<b>前后对比、改变巨大、重新评价</b>。"
+      },
+      {
+        "name": "叹为观止",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "赞美所见事物好到了极点。侧重<b>极致、完美、令人赞叹</b>（无前后对比）。"
+      }
+    ],
+    "mnemonic": "强调“今非昔比、进步很大”用<b>刮目相看</b>；强调“好到极点、让人惊叹”用<b>叹为观止</b>。",
+    "id": 44
+  },
+  {
+    "cat": "对象语境",
+    "section": "五、对象搭配与语境辨析",
+    "title": "45. 莫衷一是 vs 各行其是",
+    "items": [
+      {
+        "name": "莫衷一是",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "不能决定哪个对。侧重<b>意见、看法、观点不统一</b>（停留在讨论/评价层面）。"
+      },
+      {
+        "name": "各行其是",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "按各自认为对的去做。侧重<b>行动、做法各搞一套</b>（落实到执行/操作层面）。"
+      }
+    ],
+    "mnemonic": "<b>意见看法</b>不统一用<b>莫衷一是</b>；<b>行动做法</b>各搞一套用<b>各行其是</b>。",
+    "id": 45
+  },
+  {
+    "cat": "对象语境",
+    "section": "五、对象搭配与语境辨析",
+    "title": "46. 脱颖而出 vs 呼之欲出 vs 蜂拥而出",
+    "items": [
+      {
+        "name": "脱颖而出",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "比喻人的才能全部显示出来。侧重<b>人才/优秀事物在同类中崭露头角、表现拔尖</b>。"
+      },
+      {
+        "name": "呼之欲出",
+        "tag": "neu",
+        "tagText": "中性/褒义",
+        "desc": "形容画像/人物描写极其逼真生动，或<b>某事即将出现/答案马上揭晓</b>。"
+      },
+      {
+        "name": "蜂拥而出",
+        "tag": "neg",
+        "tagText": "贬义/消极",
+        "desc": "像一窝蜂似的乱哄哄一齐涌出。侧重<b>数量众多、争先恐后、缺乏秩序</b>。"
+      }
+    ],
+    "mnemonic": "拔尖显才华→<b>脱颖而出</b>；形象逼真/即将揭晓→<b>呼之欲出</b>；杂乱无序一齐涌出→<b>蜂拥而出</b>。",
+    "id": 46
+  },
+  {
+    "cat": "对象语境",
+    "section": "五、对象搭配与语境辨析",
+    "title": "47. 蛛丝马迹 vs 细枝末节 vs 一鳞半爪",
+    "items": [
+      {
+        "name": "蛛丝马迹",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "事情留下的隐约可寻的痕迹和线索。侧重<b>线索、痕迹</b>，用于破案、调查、发现隐蔽真相。"
+      },
+      {
+        "name": "细枝末节",
+        "tag": "neg",
+        "tagText": "偏消极",
+        "desc": "事情或问题中细小而无关紧要的部分。侧重<b>次要、不重要</b>，常与“纠缠于、拘泥于”搭配。"
+      },
+      {
+        "name": "一鳞半爪",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "比喻零星片段的事物。侧重<b>不完整、零星片面</b>，常形容了解不够全面、史料残缺。"
+      }
+    ],
+    "mnemonic": "找线索用<b>蛛丝马迹</b>；无关紧要用<b>细枝末节</b>；残缺不完整用<b>一鳞半爪</b>。",
+    "id": 47
+  },
+  {
+    "cat": "对象语境",
+    "section": "五、对象搭配与语境辨析",
+    "title": "48. 荟萃 vs 孕育 vs 滋养（实词）",
+    "items": [
+      {
+        "name": "荟萃",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "（英俊的人物或精美的东西）会集、聚集。侧重<b>精华聚集</b>，对象须美好优秀（群英荟萃）。"
+      },
+      {
+        "name": "孕育",
+        "tag": "pos",
+        "tagText": "中性偏褒",
+        "desc": "比喻既存事物中酝酿着新事物。侧重<b>从无到有、诞生新事物</b>（孕育文明、机遇）。"
+      },
+      {
+        "name": "滋养",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "供给养分、补养。侧重<b>已有事物的持续供养、使其成长</b>（滋养心灵、文化）。"
+      }
+    ],
+    "mnemonic": "聚精华用<b>荟萃</b>；生新物用<b>孕育</b>；给养分用<b>滋养</b>。",
+    "id": 48
+  },
+  {
+    "cat": "对象语境",
+    "section": "五、对象搭配与语境辨析",
+    "title": "49. 美轮美奂 vs 雕梁画栋",
+    "items": [
+      {
+        "name": "美轮美奂",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "原本形容房屋高大美观，现代也可形容装饰、布置等美好漂亮。侧重<b>整体高大、壮观、精美</b>。"
+      },
+      {
+        "name": "雕梁画栋",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "指有彩绘装饰的十分华丽的房屋。侧重<b>传统中式建筑的雕刻与彩绘细节</b>，专指古建筑/华丽房屋。"
+      }
+    ],
+    "mnemonic": "现代/宽泛华美选<b>美轮美奂</b>；古建雕刻彩绘选<b>雕梁画栋</b>。",
+    "id": 49
+  },
+  {
+    "cat": "对象语境",
+    "section": "五、对象搭配与语境辨析",
+    "title": "50. 不容置喙 vs 无可厚非",
+    "items": [
+      {
+        "name": "不容置喙",
+        "tag": "neu",
+        "tagText": "中性偏贬",
+        "desc": "不允许别人插嘴说话（“喙”=嘴）。侧重<b>不让插嘴、不让发表意见</b>，切勿与“不容置疑”混淆！"
+      },
+      {
+        "name": "无可厚非",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "不能过分责备。承认有小缺点但情有可原、不必苛责（区别于“无可非议”=完全正确没缺点）。"
+      }
+    ],
+    "mnemonic": "<b>不容置喙</b>=不让插嘴（≠不容置疑）；<b>无可厚非</b>=有小缺点但可理解（≠完美无缺）。",
+    "id": 50
+  },
+  {
+    "cat": "对象语境",
+    "section": "五、对象搭配与语境辨析",
+    "title": "51. 显而易见（拓展：明显与暴露）",
+    "isNew": true,
+    "items": [
+      {
+        "name": "显而易见",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "事情或道理非常明显，极易看出来。搭<b>道理、规律、事实、弊端、差异、优势</b>。"
+      }
+    ],
+    "mnemonic": "一眼看清用<b>显而易见</b>；不用多说用<b>不言而喻</b>；大家都知道用<b>众所周知</b>；坏事/阴谋彻底败露用<b>昭然若揭</b>（贬义）。",
+    "id": 51
+  },
+  {
+    "cat": "文艺创意",
+    "section": "六、文艺文化与独特创意",
+    "title": "52. 洛阳纸贵 vs 门可罗雀 vs 寂寂无闻",
+    "items": [
+      {
+        "name": "洛阳纸贵",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "比喻著作有价值、流传广。<b>限定对象：</b>只能用于<b>书籍、文章、著作</b>畅销，不能用于普通商品！"
+      },
+      {
+        "name": "门可罗雀",
+        "tag": "neg",
+        "tagText": "消极",
+        "desc": "大门前可以张网捕雀，形容十分冷落、宾客稀少。侧重<b>场所/店铺/人家无人光顾</b>。"
+      },
+      {
+        "name": "寂寂无闻",
+        "tag": "neu",
+        "tagText": "中性偏贬",
+        "desc": "形容毫无声名，不为人所知。侧重<b>人或事物没有名气</b>（反义：声名鹊起、一鸣惊人）。"
+      }
+    ],
+    "mnemonic": "<b>洛阳纸贵</b>专搭著作畅销（看到商品/电影直接排除）；场所冷清用<b>门可罗雀</b>；没名气用<b>寂寂无闻</b>。",
+    "id": 52
+  },
+  {
+    "cat": "文艺创意",
+    "section": "六、文艺文化与独特创意",
+    "title": "53. 亦庄亦谐 vs 缀玉联珠 vs 雅俗共赏 vs 氤氲",
+    "items": [
+      {
+        "name": "亦庄亦谐",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "形容既严肃又风趣（庄重与诙谐兼具），常用于<b>文章风格、谈吐、演讲、艺术作品</b>。"
+      },
+      {
+        "name": "缀玉联珠",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "把珍珠美玉串连在一起，比喻<b>文章辞藻华丽、诗文精妙连贯</b>，也形容星光灯火璀璨连片。"
+      },
+      {
+        "name": "雅俗共赏",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "文艺作品既优美又通俗，各种文化程度的人都能欣赏。侧重<b>受众广、高雅与通俗兼顾</b>。"
+      },
+      {
+        "name": "氤氲",
+        "tag": "pos",
+        "tagText": "书面文艺",
+        "desc": "形容烟气、烟云弥漫。侧重<b>雾气、香气、文化氛围弥漫缭绕</b>（水汽氤氲、书香氤氲）。"
+      }
+    ],
+    "mnemonic": "严肃又风趣用<b>亦庄亦谐</b>；诗文连贯华美用<b>缀玉联珠</b>；高雅通俗都爱看用<b>雅俗共赏</b>；氛围气息缭绕用<b>氤氲</b>。",
+    "id": 53
+  },
+  {
+    "cat": "文艺创意",
+    "section": "六、文艺文化与独特创意",
+    "title": "54. 无远弗届 vs 百花齐放 vs 去芜存菁",
+    "isNew": true,
+    "items": [
+      {
+        "name": "无远弗届",
+        "tag": "pos",
+        "tagText": "中性偏褒",
+        "desc": "不管多远没有不到的，到达范围极广。搭<b>互联网、信息传播、文化影响、思想辐射</b>。"
+      },
+      {
+        "name": "百花齐放",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "各种不同形式风格流派同时繁荣兴盛，侧重<b>多样性与共同繁荣</b>。"
+      },
+      {
+        "name": "去芜存菁",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "除去杂草保留精华，主动筛选提炼。搭<b>传统文化、海量信息、经验</b>。"
+      }
+    ],
+    "mnemonic": "再远都能送到用<b>无远弗届</b>；多元风格共荣用<b>百花齐放</b>；剔除糟粕留精华用<b>去芜存菁</b>（对应问题词“泥沙俱下”）。",
+    "id": 54
+  },
+  {
+    "cat": "文艺创意",
+    "section": "六、文艺文化与独特创意",
+    "title": "55. 博大精深 vs 言近旨远 vs 源远流长",
+    "isNew": true,
+    "items": [
+      {
+        "name": "博大精深",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "思想和学说广博高深，横向广度+纵向深度。搭<b>文化、思想、理论体系、传统技艺</b>。"
+      },
+      {
+        "name": "言近旨远",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "言语浅近而含义深远。搭<b>诗文、寓言、名言、论著、经典</b>。"
+      },
+      {
+        "name": "源远流长",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "源头很远水流很长，历史悠久根底深厚。搭<b>文明、历史、传统、友谊</b>。"
+      }
+    ],
+    "mnemonic": "内容丰富又深奥用<b>博大精深</b>；话语浅显道理深用<b>言近旨远</b>；历史悠久不断流用<b>源远流长</b>（反义：无源之水）。",
+    "id": 55
+  },
+  {
+    "cat": "文艺创意",
+    "section": "六、文艺文化与独特创意",
+    "title": "56. 索然无味 vs 陈陈相因 vs 似曾相识",
+    "isNew": true,
+    "items": [
+      {
+        "name": "索然无味",
+        "tag": "neg",
+        "tagText": "消极/贬义",
+        "desc": "枯燥乏味没有一点趣味。搭<b>文章、生活、内容、课程</b>。"
+      },
+      {
+        "name": "陈陈相因",
+        "tag": "neg",
+        "tagText": "贬义",
+        "desc": "沿袭老一套，没有创造革新（纵向照搬旧制）。搭<b>制度、模式、教学、创作</b>。"
+      },
+      {
+        "name": "似曾相识",
+        "tag": "neu",
+        "tagText": "中性",
+        "desc": "好像曾经见过或认识，有熟悉感。搭<b>场景、面孔、套路、历史情景</b>。"
+      }
+    ],
+    "mnemonic": "枯燥没意思用<b>索然无味</b>；沿袭老套不创新用<b>陈陈相因</b>；眼熟好像见过用<b>似曾相识</b>（客观常发生用屡见不鲜）。",
+    "id": 56
+  },
+  {
+    "cat": "文艺创意",
+    "section": "六、文艺文化与独特创意",
+    "title": "57. 别具匠心 vs 匠心独运 vs 独树一帜 vs 别开生面",
+    "isNew": true,
+    "items": [
+      {
+        "name": "别具匠心",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "具有与众不同的巧妙构思，偏静态“有巧思”。搭<b>设计、布局、雕刻、文创、建筑</b>。"
+      },
+      {
+        "name": "匠心独运",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "独创性地运用精巧的心思，偏动态“会运用”。搭<b>工艺、创作手法、编排、构图</b>。"
+      },
+      {
+        "name": "独树一帜",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "独特新奇自成一家。搭<b>风格、流派、思想、理论、品牌、技艺</b>。"
+      },
+      {
+        "name": "别开生面",
+        "tag": "pos",
+        "tagText": "褒义",
+        "desc": "另外开创新局面或形式，耳目一新。搭<b>活动、展览、会议、课堂、赛事</b>。"
+      }
+    ],
+    "mnemonic": "有巧思用<b>别具匠心</b>；偏手法运用用<b>匠心独运</b>；自成一派用<b>独树一帜</b>；形式活动新颖用<b>别开生面</b>（反义：千篇一律、陈陈相因）。",
+    "id": 57
+  }
+];
+
+const externalDistractors = [
+  {
+    "name": "饮鸩止渴",
+    "cat": "错误失衡",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "喝毒酒解渴。比喻用极其有害的办法解决眼前困难，不顾严重致命后果。"
+  },
+  {
+    "name": "南辕北辙",
+    "cat": "错误失衡",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "心里想往南去，车子却往北开。比喻行动和目的正好相反。"
+  },
+  {
+    "name": "缘木求鱼",
+    "cat": "错误失衡",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "爬到树上去找鱼。比喻方向或办法不对头，不可能达到目的。"
+  },
+  {
+    "name": "胶柱鼓瑟",
+    "cat": "错误失衡",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "用胶粘住瑟上调音的短木再弹奏。比喻固执拘泥，不知变通。"
+  },
+  {
+    "name": "作茧自缚",
+    "cat": "错误失衡",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "蚕吐丝作茧把自己裹在里面。比喻做了某事反过来使自己受困（自作自受）。"
+  },
+  {
+    "name": "墨守成规",
+    "cat": "错误失衡",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "死守着老规矩不肯改变，侧重思想保守、不愿按新情况变通。"
+  },
+  {
+    "name": "因噎废食",
+    "cat": "错误失衡",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "因为吃饭噎住过就索性不吃饭。比喻怕出问题而把该做的事全部放弃。"
+  },
+  {
+    "name": "矫枉过正",
+    "cat": "错误失衡",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "把弯的东西扳正，结果又歪到另一边。比喻纠正错误超过了应有的限度。"
+  },
+  {
+    "name": "过犹不及",
+    "cat": "错误失衡",
+    "tag": "neu",
+    "tagText": "中性偏贬",
+    "desc": "事情做得过头，就跟做得不够一样，都是不合适的。"
+  },
+  {
+    "name": "削足适履",
+    "cat": "错误失衡",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "把脚削小去适应鞋的大小。比喻不合理地迁就现成条件或生搬硬套。"
+  },
+  {
+    "name": "相提并论",
+    "cat": "错误失衡",
+    "tag": "neu",
+    "tagText": "多否定句",
+    "desc": "把不同的人或不同的事物放在一起谈论或同等看待（偏对象归类）。"
+  },
+  {
+    "name": "等量齐观",
+    "cat": "错误失衡",
+    "tag": "neu",
+    "tagText": "多否定句",
+    "desc": "指对有差别的事物不加区别，同等看待。"
+  },
+  {
+    "name": "拆东墙补西墙",
+    "cat": "错误失衡",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "比喻临时勉强应付，挪用一方资源去填补另一方窟窿，问题并未根本解决。"
+  },
+  {
+    "name": "隔靴搔痒",
+    "cat": "错误失衡",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "隔着靴子挠痒痒。比喻说话、做事没有抓住关键，不解决问题。"
+  },
+  {
+    "name": "浅尝辄止",
+    "cat": "态度作风",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "略微尝试一下就停下来。指学习、研究不肯深入钻研，半途而废。"
+  },
+  {
+    "name": "囫囵吞枣",
+    "cat": "态度作风",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "把枣整个吞下去。比喻读书学习不加分析思考，笼统接受、不求消化。"
+  },
+  {
+    "name": "义不容辞",
+    "cat": "态度作风",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "道义上不允许推辞，理应挺身而出（偏道德感、正义感）。"
+  },
+  {
+    "name": "当仁不让",
+    "cat": "态度作风",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "遇到应该做的事，积极主动去做，不退让（侧重主动担当的姿态）。"
+  },
+  {
+    "name": "道阻且长",
+    "cat": "态度作风",
+    "tag": "neu",
+    "tagText": "书面偏褒",
+    "desc": "道路险阻而且漫长，侧重前行的过程充满艰难与阻碍。"
+  },
+  {
+    "name": "敷衍塞责",
+    "cat": "态度作风",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "做事不认真负责，表面应付一下，蒙混过关。"
+  },
+  {
+    "name": "好高骛远",
+    "cat": "态度作风",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "脱离实际地追求目前不可能实现的过高目标。"
+  },
+  {
+    "name": "妄自菲薄",
+    "cat": "态度作风",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "过分看轻自己，形容自卑、缺乏自信。"
+  },
+  {
+    "name": "刚愎自用",
+    "cat": "态度作风",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "十分固执自信，不考虑别人的意见，一意孤行。"
+  },
+  {
+    "name": "瞻前顾后",
+    "cat": "态度作风",
+    "tag": "neg",
+    "tagText": "多贬义",
+    "desc": "形容做事之前考虑周密，现代多指顾虑太多、犹豫不决、不敢放手干。"
+  },
+  {
+    "name": "宵衣旰食",
+    "cat": "态度作风",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "天不亮就穿衣起来，天黑了才吃饭。形容勤于政务、极其辛劳。"
+  },
+  {
+    "name": "一丝不苟",
+    "cat": "态度作风",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "连最细微的地方也不马虎，形容办事认真细致、一点不敷衍。"
+  },
+  {
+    "name": "釜底抽薪",
+    "cat": "政策作为",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "把柴火从锅底抽掉。比喻从根本上彻底解决问题（扬汤止沸的反义词）。"
+  },
+  {
+    "name": "因地制宜",
+    "cat": "政策作为",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "根据各地的具体情况，制定适宜的办法或措施。"
+  },
+  {
+    "name": "对症下药",
+    "cat": "政策作为",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "针对病症用药。比喻针对事物的问题所在，采取精准有效的措施。"
+  },
+  {
+    "name": "循序渐进",
+    "cat": "政策作为",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "按照一定的步骤或次序逐渐深入、逐步提高。"
+  },
+  {
+    "name": "一蹴而就",
+    "cat": "政策作为",
+    "tag": "neu",
+    "tagText": "多否定句",
+    "desc": "踏一步就成功。形容事情轻而易举，一下子就能完成（常说“不可能一蹴而就”）。"
+  },
+  {
+    "name": "高屋建瓴",
+    "cat": "政策作为",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "把瓶子里的水从高层顶上倾倒。比喻居高临下，不可阻挡，也指站位高、有全局眼光。"
+  },
+  {
+    "name": "推陈出新",
+    "cat": "政策作为",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "去掉旧事物的糟粕，取其精华，并使它向新的方向发展（侧重在继承中创新）。"
+  },
+  {
+    "name": "相得益彰",
+    "cat": "政策作为",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "两个人或两件事物互相配合，双方的能力和作用更能充分显示出来。"
+  },
+  {
+    "name": "相辅相成",
+    "cat": "政策作为",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "两件事物互相配合，互相辅助，缺一不可。"
+  },
+  {
+    "name": "殊途同归",
+    "cat": "政策作为",
+    "tag": "pos",
+    "tagText": "中性偏褒",
+    "desc": "通过不同的途径，到达同一个目的地。比喻采取不同的方法而得到相同的结果。"
+  },
+  {
+    "name": "一劳永逸",
+    "cat": "政策作为",
+    "tag": "neu",
+    "tagText": "多否定句",
+    "desc": "辛苦一次，把事情办好，以后就可以不再费力（行测常用于否定句，强调治理需久久为功）。"
+  },
+  {
+    "name": "杯水车薪",
+    "cat": "政策作为",
+    "tag": "neg",
+    "tagText": "消极",
+    "desc": "用一杯水去救一车着了火的柴草。比喻力量太小，解决不了问题。"
+  },
+  {
+    "name": "鞭长莫及",
+    "cat": "政策作为",
+    "tag": "neu",
+    "tagText": "中性偏消极",
+    "desc": "马鞭虽然长，但打不到马肚子。比喻相隔太远，力量达不到、管不着。"
+  },
+  {
+    "name": "方兴未艾",
+    "cat": "发展数量",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "事物正在兴起、发展势头很猛，一时不会终止（强调刚兴起、处于上升期）。"
+  },
+  {
+    "name": "蒸蒸日上",
+    "cat": "发展数量",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "形容事业、经济、国家一天天地向上发展，越来越兴盛。"
+  },
+  {
+    "name": "欣欣向荣",
+    "cat": "发展数量",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "形容草木长得茂盛，比喻事业蓬勃发展、兴旺昌盛。"
+  },
+  {
+    "name": "枝繁叶茂",
+    "cat": "发展数量",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "枝叶繁密茂盛，偏静态描写事物已经非常繁茂、体量庞大、根基深厚。"
+  },
+  {
+    "name": "落地生根",
+    "cat": "发展数量",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "比喻长期安家落户或政策、技术、项目在当地扎稳脚跟、切实推行下去。"
+  },
+  {
+    "name": "节节攀升",
+    "cat": "发展数量",
+    "tag": "pos",
+    "tagText": "中性偏褒",
+    "desc": "形容地位、业绩、价格或数字一步一步持续往上升（侧重不断上涨的过程）。"
+  },
+  {
+    "name": "如火如荼",
+    "cat": "发展数量",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "形容大规模的行动气势旺盛，气氛热烈（如建设、活动开展得如火如荼）。"
+  },
+  {
+    "name": "蔚然成风",
+    "cat": "发展数量",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "形容一种事物逐渐发展、盛行，形成良好风气。"
+  },
+  {
+    "name": "凤毛麟角",
+    "cat": "发展数量",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "凤凰的羽毛、麒麟的角。比喻珍贵而极其稀少的人或物。"
+  },
+  {
+    "name": "沧海一粟",
+    "cat": "发展数量",
+    "tag": "neu",
+    "tagText": "中性",
+    "desc": "大海里的一粒谷子。比喻非常渺小，微不足道。"
+  },
+  {
+    "name": "司空见惯",
+    "cat": "发展数量",
+    "tag": "neu",
+    "tagText": "中性",
+    "desc": "指某事常见，不足为奇（与屡见不鲜高度近义，常作谓语/定语）。"
+  },
+  {
+    "name": "趋之若鹜",
+    "cat": "发展数量",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "像鸭子一样成群跑过去。比喻很多人争着赶去追逐某种不好的事物。"
+  },
+  {
+    "name": "炙手可热",
+    "cat": "发展数量",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "原指权势极大、气焰很盛，使人不敢接近（注意：不能简单等同于“热门畅销”）。"
+  },
+  {
+    "name": "不言而喻",
+    "cat": "对象语境",
+    "tag": "neu",
+    "tagText": "中性",
+    "desc": "不用说话就能明白。形容道理很明显，无需多加解释。"
+  },
+  {
+    "name": "昭然若揭",
+    "cat": "对象语境",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "形容真相全部暴露，一切都明明白白（多用于坏事、阴谋、野心败露）。"
+  },
+  {
+    "name": "不容置疑",
+    "cat": "对象语境",
+    "tag": "neu",
+    "tagText": "中性偏褒",
+    "desc": "不允许有什么怀疑。表示论证严密、事实确凿、无可怀疑。"
+  },
+  {
+    "name": "无可非议",
+    "cat": "对象语境",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "没有什么可以指责的。表示做得妥当、完全正确没缺点（程度重于无可厚非）。"
+  },
+  {
+    "name": "良莠不齐",
+    "cat": "对象语境",
+    "tag": "neg",
+    "tagText": "消极",
+    "desc": "好人坏人都有，混杂在一起（注意：传统上侧重指人的素质好坏不一）。"
+  },
+  {
+    "name": "参差不齐",
+    "cat": "对象语境",
+    "tag": "neu",
+    "tagText": "中性",
+    "desc": "长短、高低、大小不齐，形容很不整齐或水平不一（人、物皆可用）。"
+  },
+  {
+    "name": "鱼目混珠",
+    "cat": "对象语境",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "拿鱼眼睛冒充珍珠。比喻用假的冒充真的，以假乱真（侧重造假欺骗）。"
+  },
+  {
+    "name": "望尘莫及",
+    "cat": "对象语境",
+    "tag": "neu",
+    "tagText": "中性",
+    "desc": "望见前面骑马的人走过扬起的尘土而不能赶上。比喻远远落后，差距极大。"
+  },
+  {
+    "name": "望洋兴叹",
+    "cat": "对象语境",
+    "tag": "neu",
+    "tagText": "中性偏消极",
+    "desc": "仰望海神而兴叹。原指在伟大事物面前感叹自己渺小，现多比喻做事力量不够、无可奈何。"
+  },
+  {
+    "name": "水落石出",
+    "cat": "对象语境",
+    "tag": "neu",
+    "tagText": "中性",
+    "desc": "水落下去，水底的石头就露出来。比喻事情的真相完全显露出来。"
+  },
+  {
+    "name": "门庭若市",
+    "cat": "对象语境",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "门口和庭院里热闹得像市场一样。形容交际来往的人非常多（门可罗雀的反义词）。"
+  },
+  {
+    "name": "微言大义",
+    "cat": "文艺创意",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "包含在精微简短语言里的深刻大道理（对比言近旨远=话语浅显道理深）。"
+  },
+  {
+    "name": "汗牛充栋",
+    "cat": "文艺创意",
+    "tag": "pos",
+    "tagText": "中性偏褒",
+    "desc": "书运输时使牛出汗，存放时塞满屋子。专指藏书或文献著作极多（限定用于书籍）。"
+  },
+  {
+    "name": "浩如烟海",
+    "cat": "文艺创意",
+    "tag": "pos",
+    "tagText": "中性偏褒",
+    "desc": "形容典籍、图书、文献、资料等极为丰富庞大。"
+  },
+  {
+    "name": "耳目一新",
+    "cat": "文艺创意",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "听到的、看到的跟以前完全不同，令人感到非常新鲜。"
+  },
+  {
+    "name": "标新立异",
+    "cat": "文艺创意",
+    "tag": "neu",
+    "tagText": "中性/双面",
+    "desc": "提出新奇的主张，表示与众不同（褒指创新独到，贬指故意耍花样博眼球）。"
+  },
+  {
+    "name": "脍炙人口",
+    "cat": "文艺创意",
+    "tag": "pos",
+    "tagText": "褒义",
+    "desc": "原指美味人人爱吃，后比喻好的诗文、歌曲或事物受到人们普遍称赞和传诵。"
+  },
+  {
+    "name": "阳春白雪",
+    "cat": "文艺创意",
+    "tag": "neu",
+    "tagText": "中性",
+    "desc": "泛指高深的不通俗的文学艺术作品（反义：下里巴人）。"
+  },
+  {
+    "name": "枯燥无味",
+    "cat": "文艺创意",
+    "tag": "neg",
+    "tagText": "贬义",
+    "desc": "形容内容单调，没有一点趣味。"
+  },
+  {
+    "name": "老生常谈",
+    "cat": "文艺创意",
+    "tag": "neu",
+    "tagText": "中性偏贬",
+    "desc": "听惯了的没有新鲜意思的话，比喻陈旧平庸的论调。"
+  }
+];
+
+// ==================== 工具函数与数据索引 ====================
+function stripHtml(html) {
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html;
+  return tmp.textContent || tmp.innerText || "";
+}
+
+function maskWordInText(text, word) {
+  if (!word) return text;
+  const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return text.replace(new RegExp(escaped, "g"), "____");
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+
+// 建立词条平铺索引（每个词对应所属分组与释义）
+const wordIndex = new Map();
+data.forEach(group => {
+  group.items.forEach(item => {
+    if (!wordIndex.has(item.name)) {
+      wordIndex.set(item.name, {
+        name: item.name,
+        tag: item.tag,
+        tagText: item.tagText,
+        desc: item.desc,
+        plainDesc: stripHtml(item.desc),
+        cat: group.cat,
+        groupId: group.id,
+        groupTitle: group.title,
+        mnemonic: group.mnemonic,
+        siblings: group.items.map(x => x.name).filter(n => n !== item.name),
+        isExternal: false
+      });
+    } else {
+      // 合并同组兄弟词，增强干扰关联
+      const existing = wordIndex.get(item.name);
+      group.items.forEach(x => {
+        if (x.name !== item.name && !existing.siblings.includes(x.name)) {
+          existing.siblings.push(x.name);
+        }
+      });
+    }
+  });
+});
+
+const allWordEntries = Array.from(wordIndex.values());
+const extEntries = externalDistractors.map(x => ({
+  ...x,
+  plainDesc: stripHtml(x.desc),
+  isExternal: true
+}));
+
+// ==================== 持久化进度管理 ====================
+const STORAGE_KEY = "gongkao_idiom_progress_v1";
+
+function defaultProgress() {
+  return {
+    words: {},      // name -> { mastered: bool, wrongCount: num, inWrongBook: bool, lastReview: ts }
+    studyDays: [],    // ["2026-12-23", ...]
+    todayDate: todayStr(),
+    todayCount: 0,
+    prefs: { scope: "all", groupLimit: 10, qMode: "mixed", diff: "smart" }
+  };
+}
+
+let progress = defaultProgress();
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    progress = { ...defaultProgress(), ...parsed, prefs: { ...defaultProgress().prefs, ...(parsed.prefs || {}) } };
+    if (progress.todayDate !== todayStr()) {
+      progress.todayDate = todayStr();
+      progress.todayCount = 0;
+    }
+  }
+} catch (e) {}
+
+function saveProgress() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+  updateDashboardStats();
+}
+
+function getWordStat(name) {
+  if (!progress.words[name]) {
+    progress.words[name] = { mastered: false, wrongCount: 0, inWrongBook: false, lastReview: 0 };
+  }
+  return progress.words[name];
+}
+
+function recordAnswer(name, isCorrect) {
+  const st = getWordStat(name);
+  st.lastReview = Date.now();
+  if (isCorrect) {
+    st.mastered = true;
+    st.inWrongBook = false;
+  } else {
+    st.mastered = false;
+    st.inWrongBook = true;
+    st.wrongCount = (st.wrongCount || 0) + 1;
+  }
+  const today = todayStr();
+  if (progress.todayDate !== today) {
+    progress.todayDate = today;
+    progress.todayCount = 0;
+  }
+  progress.todayCount += 1;
+  if (!progress.studyDays.includes(today)) progress.studyDays.push(today);
+  saveProgress();
+}
+
+function updateDashboardStats() {
+  let mastered = 0, wrong = 0;
+  allWordEntries.forEach(w => {
+    const st = progress.words[w.name];
+    if (st && st.mastered) mastered++;
+    if (st && st.inWrongBook) wrong++;
+  });
+  document.getElementById("statMastered").textContent = mastered;
+  document.getElementById("statWrong").textContent = wrong;
+  document.getElementById("statToday").textContent = progress.todayCount || 0;
+  document.getElementById("statDays").textContent = (progress.studyDays || []).length;
+  updateSetupPreview();
+}
+
+// ==================== 视图切换 & 护眼主题 ====================
+let currentView = "list";
+function switchView(view) {
+  currentView = view;
+  const isList = view === "list";
+  document.getElementById("listView").classList.toggle("view-hidden", !isList);
+  document.getElementById("studyView").classList.toggle("view-hidden", isList);
+  document.getElementById("tabList").classList.toggle("active", isList);
+  document.getElementById("tabStudy").classList.toggle("active", !isList);
+  document.getElementById("searchInput").style.display = isList ? "" : "none";
+  document.getElementById("filterBtns").style.display = isList ? "" : "none";
+  document.getElementById("quizToggle").style.display = isList ? "" : "none";
+  document.getElementById("printBtn").style.display = isList ? "" : "none";
+  if (isList) renderList();
+  else updateDashboardStats();
+}
+
+const themes = [
+  { cls: "", label: "🌿 护眼绿" },
+  { cls: "theme-sepia", label: "📜 护眼米黄" },
+  { cls: "theme-dark", label: "🌙 夜间护眼" }
+];
+let themeIdx = 0;
+const themeToggle = document.getElementById("themeToggle");
+
+function applyTheme(idx) {
+  themeIdx = idx % themes.length;
+  document.body.classList.remove("theme-sepia", "theme-dark");
+  if (themes[themeIdx].cls) document.body.classList.add(themes[themeIdx].cls);
+  themeToggle.textContent = themes[themeIdx].label;
+  try { localStorage.setItem("gongkao_theme_idx", String(themeIdx)); } catch (e) {}
+}
+themeToggle.addEventListener("click", () => applyTheme(themeIdx + 1));
+try {
+  const saved = parseInt(localStorage.getItem("gongkao_theme_idx") || "0", 10);
+  if (!isNaN(saved) && saved >= 0 && saved < themes.length) applyTheme(saved);
+} catch (e) {}
+
+// ==================== 视图一：列表渲染 ====================
+const contentArea = document.getElementById("contentArea");
+const searchInput = document.getElementById("searchInput");
+const filterBtns = document.querySelectorAll("#filterBtns .btn");
+const quizToggle = document.getElementById("quizToggle");
+const countText = document.getElementById("countText");
+const emptyState = document.getElementById("emptyState");
+let currentCat = "all";
+
+function renderList() {
+  const kw = searchInput.value.trim().toLowerCase();
+  contentArea.innerHTML = "";
+  let visibleCount = 0;
+  let lastSection = "";
+
+  data.forEach(group => {
+    let matchCat = false;
+    if (currentCat === "all") matchCat = true;
+    else if (currentCat === "__new__") matchCat = !!group.isNew;
+    else if (currentCat === "__dup__") matchCat = !!group.isDup;
+    else if (currentCat === "__wrong__") matchCat = group.items.some(i => progress.words[i.name] && progress.words[i.name].inWrongBook);
+    else matchCat = group.cat === currentCat;
+
+    const textBlob = (
+      group.title + " " + group.cat + " " + group.mnemonic + " " +
+      group.items.map(i => i.name + " " + i.tagText + " " + (i.dupText || "") + " " + i.desc).join(" ")
+    ).toLowerCase();
+    const matchKw = !kw || textBlob.includes(kw);
+
+    if (matchCat && matchKw) {
+      visibleCount++;
+      if (group.section !== lastSection) {
+        const h2 = document.createElement("h2");
+        h2.className = "section-title";
+        h2.textContent = group.section;
+        contentArea.appendChild(h2);
+        lastSection = group.section;
+      }
+
+      const card = document.createElement("div");
+      card.className = "card";
+      const itemsHtml = group.items.map(i => {
+        const dupBadge = i.dupText ? `<span class="tag tag-dup">${i.dupText}</span>` : "";
+        const st = progress.words[i.name];
+        let stateBadge = "";
+        if (st && st.inWrongBook) stateBadge = `<span class="tag tag-neg">错题×${st.wrongCount || 1}</span>`;
+        else if (st && st.mastered) stateBadge = `<span class="badge-mastered">✓已掌握</span>`;
+        return `<li><span class="idiom-name">${i.name}</span><span class="tag tag-${i.tag}">${i.tagText}</span>${dupBadge}${stateBadge}：<span class="desc-text" onclick="this.classList.toggle('revealed')">${i.desc}</span></li>`;
+      }).join("");
+
+      const badges = [];
+      if (group.isDup) badges.push('<span class="badge-dup">🔁 重复重点</span>');
+      if (group.isNew) badges.push('<span class="badge-new">🆕 12/23新增</span>');
+      badges.push(`<span class="card-cat">${group.cat}</span>`);
+
+      card.innerHTML = `
+        <div class="card-header">
+          <div class="card-title">${group.title}</div>
+          <div class="card-badges">${badges.join("")}</div>
+        </div>
+        <ul class="idiom-list">${itemsHtml}</ul>
+        <div class="mnemonic" onclick="this.classList.toggle('revealed')">⚡ 辨析口诀：<span class="answer-text">${group.mnemonic}</span></div>
+      `;
+      contentArea.appendChild(card);
+    }
+  });
+
+  countText.textContent = `共显示 ${visibleCount} 组高频辨析（词库总计 57 组 / 131 词）`;
+  emptyState.style.display = visibleCount === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", renderList);
+filterBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentCat = btn.dataset.cat;
+    renderList();
+  });
+});
+quizToggle.addEventListener("click", () => {
+  const isQuiz = document.body.classList.toggle("quiz-mode");
+  quizToggle.textContent = isQuiz ? "👁️ 背诵遮罩：开" : "👁️ 背诵遮罩：关";
+  quizToggle.classList.toggle("active", isQuiz);
+  if (!isQuiz) document.querySelectorAll(".revealed").forEach(el => el.classList.remove("revealed"));
+});
+
+// ==================== 视图二：卡片刷题引擎 ====================
+function bindPillGroup(containerId, prefKey, isNumber) {
+  const wrap = document.getElementById(containerId);
+  const pills = wrap.querySelectorAll(".pill");
+  // Restore saved pref
+  const savedVal = String(progress.prefs[prefKey]);
+  pills.forEach(p => p.classList.toggle("active", p.dataset.val === savedVal));
+  if (!wrap.querySelector(".pill.active") && pills.length) pills[0].classList.add("active");
+
+  pills.forEach(p => {
+    p.addEventListener("click", () => {
+      pills.forEach(x => x.classList.remove("active"));
+      p.classList.add("active");
+      progress.prefs[prefKey] = isNumber ? Number(p.dataset.val) : p.dataset.val;
+      saveProgress();
+    });
+  });
+}
+
+bindPillGroup("scopePills", "scope", false);
+bindPillGroup("groupLimitPills", "groupLimit", true);
+bindPillGroup("qModePills", "qMode", false);
+bindPillGroup("diffPills", "diff", false);
+
+function getCandidateGroups(scope) {
+  return data.filter(g => {
+    if (scope === "all") return true;
+    if (scope === "unmastered") return g.items.some(i => !(progress.words[i.name] && progress.words[i.name].mastered));
+    if (scope === "wrong") return g.items.some(i => progress.words[i.name] && progress.words[i.name].inWrongBook);
+    if (scope === "__new__") return !!g.isNew;
+    if (scope === "__dup__") return !!g.isDup;
+    return g.cat === scope;
+  });
+}
+
+function prioritizeGroups(groups) {
+  return groups.slice().sort((a, b) => {
+    const score = g => {
+      const hasWrong = g.items.some(i => progress.words[i.name] && progress.words[i.name].inWrongBook);
+      const hasUnseen = g.items.some(i => !progress.words[i.name] || !progress.words[i.name].lastReview);
+      const hasUnmastered = g.items.some(i => !(progress.words[i.name] && progress.words[i.name].mastered));
+      const oldestTs = Math.min(...g.items.map(i => (progress.words[i.name] && progress.words[i.name].lastReview) || 0));
+      if (hasWrong) return 0 + oldestTs / 1e15;
+      if (hasUnseen) return 1 + Math.random() * 0.5;
+      if (hasUnmastered) return 2 + oldestTs / 1e15;
+      return 3 + oldestTs / 1e15;
+    };
+    return score(a) - score(b);
+  });
+}
+
+function updateSetupPreview() {
+  const scope = progress.prefs.scope;
+  const limit = progress.prefs.groupLimit;
+  const candidates = getCandidateGroups(scope);
+  const actualGroups = Math.min(candidates.length, limit);
+  const wordSet = new Set();
+  prioritizeGroups(candidates).slice(0, actualGroups).forEach(g => g.items.forEach(i => {
+    if (scope === "wrong") {
+      if (progress.words[i.name] && progress.words[i.name].inWrongBook) wordSet.add(i.name);
+    } else {
+      wordSet.add(i.name);
+    }
+  }));
+  const el = document.getElementById("setupPreview");
+  if (candidates.length === 0) {
+    el.textContent = scope === "wrong" ? "当前错题本为空，太棒了！请切换其他范围。" : "当前范围内暂无符合条件的词组。";
+  } else {
+    el.textContent = `预计本轮抽取 ${actualGroups} 组，共 ${wordSet.size} 个不重复词条`;
+  }
+}
+
+// Quiz Session State
+let session = null;
+
+function buildQuestion(wordEntry, isRetry) {
+  const qMode = progress.prefs.qMode;
+  const type = qMode === "mixed" ? (Math.random() < 0.5 ? "word2def" : "def2word") : qMode;
+  const diff = progress.prefs.diff;
+
+  // Pick 3 distractors
+  const chosen = [];
+  const usedNames = new Set([wordEntry.name]);
+
+  function addCandidate(pool, maxCount) {
+    let added = 0;
+    for (const c of shuffle(pool)) {
+      if (chosen.length >= 3 || added >= maxCount) break;
+      if (!usedNames.has(c.name)) {
+        usedNames.add(c.name);
+        chosen.push(c);
+        added++;
+      }
+    }
+  }
+
+  if (diff === "smart") {
+    // 1. 同组易混词（最易混，优先放 1~2 个）
+    const siblingPool = wordEntry.siblings.map(n => wordIndex.get(n)).filter(Boolean);
+    addCandidate(siblingPool, 2);
+    // 2. 行测高频外援干扰词（同大类，放 1~2 个）
+    const extSameCat = extEntries.filter(x => x.cat === wordEntry.cat);
+    addCandidate(extSameCat, chosen.length < 2 ? 2 : 1);
+    // 3. 词库内同大类易混词
+    const sameCatPool = allWordEntries.filter(x => x.cat === wordEntry.cat);
+    addCandidate(sameCatPool, 3);
+    // 4. 兜底：全库 + 外援随机补齐
+    addCandidate([...allWordEntries, ...extEntries], 3);
+  } else {
+    addCandidate(allWordEntries, 3);
+  }
+
+  const options = shuffle([wordEntry, ...chosen]).map(entry => ({
+    name: entry.name,
+    plainDesc: entry.plainDesc,
+    desc: entry.desc,
+    tagText: entry.tagText,
+    isExternal: !!entry.isExternal,
+    isCorrect: entry.name === wordEntry.name
+  }));
+
+  return {
+    word: wordEntry,
+    type,
+    isRetry: !!isRetry,
+    options,
+    answered: false
+  };
+}
+
+function startStudySession(customWordNames) {
+  let wordList = [];
+  if (Array.isArray(customWordNames) && customWordNames.length > 0) {
+    wordList = customWordNames.map(n => wordIndex.get(n)).filter(Boolean);
+  } else {
+    const scope = progress.prefs.scope;
+    const limit = progress.prefs.groupLimit;
+    const candidates = prioritizeGroups(getCandidateGroups(scope)).slice(0, limit);
+    if (candidates.length === 0) {
+      alert(scope === "wrong" ? "错题本目前是空的！可以先刷「全部词库」或「未掌握优先」。" : "当前范围暂无词组可刷。");
+      return;
+    }
+    const seen = new Set();
+    candidates.forEach(g => g.items.forEach(i => {
+      if (scope === "wrong" && !(progress.words[i.name] && progress.words[i.name].inWrongBook)) return;
+      if (!seen.has(i.name)) {
+        seen.add(i.name);
+        wordList.push(wordIndex.get(i.name));
+      }
+    }));
+    wordList = shuffle(wordList);
+  }
+
+  if (wordList.length === 0) {
+    alert("没有可抽取的词条。");
+    return;
+  }
+
+  session = {
+    queue: wordList.map(w => ({ word: w, isRetry: false })),
+    totalInitial: wordList.length,
+    doneCount: 0,
+    firstTryCorrect: 0,
+    firstTryTotal: 0,
+    wrongSet: new Set(),
+    currentQ: null
+  };
+
+  document.getElementById("studySetup").classList.add("view-hidden");
+  document.getElementById("studySummary").classList.add("view-hidden");
+  document.getElementById("studyQuiz").classList.remove("view-hidden");
+  loadNextQuestion();
+}
+
+function exitStudySession() {
+  session = null;
+  document.getElementById("studyQuiz").classList.add("view-hidden");
+  document.getElementById("studySummary").classList.add("view-hidden");
+  document.getElementById("studySetup").classList.remove("view-hidden");
+  updateDashboardStats();
+}
+
+function loadNextQuestion() {
+  if (!session) return;
+  if (session.queue.length === 0) {
+    showSessionSummary();
+    return;
+  }
+  const nextItem = session.queue.shift();
+  const q = buildQuestion(nextItem.word, nextItem.isRetry);
+  session.currentQ = q;
+
+  // Progress UI
+  const remainingRetries = session.queue.filter(x => x.isRetry).length + (q.isRetry ? 1 : 0);
+  const acc = session.firstTryTotal > 0 ? Math.round((session.firstTryCorrect / session.firstTryTotal) * 100) : 100;
+  document.getElementById("quizProgressText").textContent =
+    `进度 ${Math.min(session.doneCount + 1, session.totalInitial)} / ${session.totalInitial}` + (q.isRetry ? "（回炉重刷）" : "");
+  document.getElementById("quizAccText").textContent = `首刷正确率 ${acc}% ｜ 待重刷 ${remainingRetries}`;
+  const pct = Math.min(100, Math.round((session.doneCount / session.totalInitial) * 100));
+  document.getElementById("progressFill").style.width = pct + "%";
+
+  document.getElementById("qTypeBadge").textContent = q.type === "word2def" ? "🔤 看词选释义" : "📝 看释义选词";
+  document.getElementById("qRetryBadge").classList.toggle("view-hidden", !q.isRetry);
+
+  // Stem
+  const stemEl = document.getElementById("qStemArea");
+  if (q.type === "word2def") {
+    stemEl.innerHTML = `<div class="q-stem-word">${q.word.name}</div><div class="q-stem-sub">请选择最贴近该词的释义</div>`;
+  } else {
+    const maskedDesc = maskWordInText(q.word.desc, q.word.name);
+    stemEl.innerHTML = `<div class="q-stem-def">${maskedDesc}</div><div class="q-stem-sub" style="margin-bottom:14px;">以上释义对应的是哪个词语？</div>`;
+  }
+
+  // Reset hint & review
+  const hintBox = document.getElementById("hintBox");
+  hintBox.style.display = "none";
+  hintBox.innerHTML = "";
+  document.getElementById("auxBar").style.display = "flex";
+  document.getElementById("reviewPanel").style.display = "none";
+
+  // Options
+  const letters = ["A", "B", "C", "D"];
+  const optList = document.getElementById("optionsList");
+  optList.innerHTML = "";
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.dataset.idx = idx;
+    if (q.type === "word2def") {
+      const cleanOptDesc = maskWordInText(opt.plainDesc, opt.name);
+      btn.innerHTML = `<span class="opt-key">${letters[idx]}</span><div class="opt-body">${cleanOptDesc}</div>`;
+    } else {
+      btn.innerHTML = `<span class="opt-key">${letters[idx]}</span><div class="opt-body"><span class="opt-word-main">${opt.name}</span></div>`;
+    }
+    btn.addEventListener("click", () => selectOption(idx));
+    optList.appendChild(btn);
+  });
+}
+
+function showHint() {
+  if (!session || !session.currentQ || session.currentQ.answered) return;
+  const w = session.currentQ.word;
+  const hintBox = document.getElementById("hintBox");
+  hintBox.innerHTML = `💡 提示：感情色彩 <b>【${w.tagText}】</b> ｜ 所属分类 <b>【${w.cat}】</b>` +
+    (w.siblings.length ? ` ｜ 同组对比词：<b>${w.siblings.join(" / ")}</b>` : "");
+  hintBox.style.display = "block";
+}
+
+function selectOption(chosenIdx) {
+  if (!session || !session.currentQ || session.currentQ.answered) return;
+  const q = session.currentQ;
+  q.answered = true;
+  const chosenOpt = q.options[chosenIdx];
+  const isCorrect = chosenOpt && chosenOpt.isCorrect;
+
+  if (!q.isRetry) {
+    session.firstTryTotal++;
+    if (isCorrect) session.firstTryCorrect++;
+  }
+
+  if (isCorrect) {
+    if (!q.isRetry) session.doneCount++;
+    recordAnswer(q.word.name, true);
+  } else {
+    session.wrongSet.add(q.word.name);
+    recordAnswer(q.word.name, false);
+    // 错题回炉：插入到 3~4 题之后重刷
+    const insertAt = Math.min(session.queue.length, 3);
+    session.queue.splice(insertAt, 0, { word: q.word, isRetry: true });
+  }
+
+  // Highlight options & reveal what each distractor actually is
+  const btns = document.querySelectorAll("#optionsList .opt-btn");
+  btns.forEach((btn, idx) => {
+    btn.disabled = true;
+    const opt = q.options[idx];
+    const body = btn.querySelector(".opt-body");
+    const extBadge = opt.isExternal ? "（行测高频干扰词）" : "";
+    if (opt.isCorrect) {
+      btn.classList.add("opt-correct");
+      if (q.type === "word2def") {
+        body.innerHTML += `<span class="opt-reveal-note">✅ 正确答案：【${opt.name}】</span>`;
+      } else {
+        body.innerHTML += `<span class="opt-reveal-note">✅ 正确答案</span>`;
+      }
+    } else if (idx === chosenIdx) {
+      btn.classList.add("opt-wrong");
+      if (q.type === "word2def") {
+        body.innerHTML += `<span class="opt-reveal-note">❌ 这是【${opt.name}】${extBadge} 的释义</span>`;
+      } else {
+        body.innerHTML += `<span class="opt-reveal-note">❌ 【${opt.name}】${extBadge}：${opt.plainDesc}</span>`;
+      }
+    } else {
+      btn.classList.add("opt-dim");
+      if (q.type === "word2def") {
+        body.innerHTML += `<span class="opt-reveal-note">对照：【${opt.name}】${extBadge}</span>`;
+      } else {
+        body.innerHTML += `<span class="opt-reveal-note">【${opt.name}】${extBadge}：${opt.plainDesc}</span>`;
+      }
+    }
+  });
+
+  // Show review panel
+  document.getElementById("auxBar").style.display = "none";
+  const w = q.word;
+  const retryNotice = isCorrect ? "" : `<div style="color:var(--dup-text);font-size:0.84rem;font-weight:600;margin-top:6px;">📌 已加入错题本，并安排在几题后回炉重刷</div>`;
+  document.getElementById("reviewDetail").innerHTML = `
+    <div style="margin-bottom:6px;">
+      <span class="idiom-name">${w.name}</span>
+      <span class="tag tag-${w.tag}">${w.tagText}</span>
+      <span class="card-cat">${w.cat}</span>
+    </div>
+    <div style="font-size:0.93rem;">${w.desc}</div>
+    <div class="mnemonic" style="margin-top:8px;cursor:default;">⚡ 辨析口诀：${w.mnemonic}</div>
+    ${retryNotice}
+  `;
+  document.getElementById("nextBtn").textContent = session.queue.length === 0 ? "查看结算 🎉" : "下一题 →";
+  document.getElementById("reviewPanel").style.display = "block";
+}
+
+function giveUpQuestion() {
+  selectOption(-1);
+}
+
+function nextQuestion() {
+  loadNextQuestion();
+}
+
+function showSessionSummary() {
+  document.getElementById("studyQuiz").classList.add("view-hidden");
+  document.getElementById("studySummary").classList.remove("view-hidden");
+  const acc = session.firstTryTotal > 0 ? Math.round((session.firstTryCorrect / session.firstTryTotal) * 100) : 100;
+  document.getElementById("sumAccuracy").textContent = acc + "%";
+  document.getElementById("sumMeta").textContent =
+    `本轮共巩固 ${session.totalInitial} 个词条 ｜ 首刷答对 ${session.firstTryCorrect} 题 ｜ 错题回炉 ${session.wrongSet.size} 个`;
+
+  const wrongArr = Array.from(session.wrongSet);
+  const wrongWrap = document.getElementById("sumWrongWrap");
+  const retryBtn = document.getElementById("retryWrongBtn");
+  if (wrongArr.length > 0) {
+    wrongWrap.classList.remove("view-hidden");
+    retryBtn.classList.remove("view-hidden");
+    wrongWrap.innerHTML = `<div style="font-weight:700;margin-bottom:8px;color:var(--dup-text);">本轮易混错题清单（${wrongArr.length}个）：</div>` +
+      wrongArr.map(n => {
+        const w = wordIndex.get(n);
+        return `<div style="margin-bottom:6px;font-size:0.9rem;"><b style="color:var(--idiom-color);">${w.name}</b>：${w.plainDesc}</div>`;
+      }).join("");
+  } else {
+    wrongWrap.classList.add("view-hidden");
+    retryBtn.classList.add("view-hidden");
+  }
+  updateDashboardStats();
+}
+
+function retrySessionWrong() {
+  if (!session) return;
+  const wrongArr = Array.from(session.wrongSet);
+  if (wrongArr.length > 0) startStudySession(wrongArr);
+}
+
+// Keyboard shortcuts in card mode
+document.addEventListener("keydown", e => {
+  if (currentView !== "study" || !session || !session.currentQ) return;
+  if (document.getElementById("syncModal").classList.contains("open")) return;
+  const q = session.currentQ;
+  if (!q.answered) {
+    if (["1", "2", "3", "4"].includes(e.key)) {
+      e.preventDefault();
+      selectOption(Number(e.key) - 1);
+    }
+  } else {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      nextQuestion();
+    }
+  }
+});
+
+// ==================== 内置纯 JS 二维码生成器（离线可用，V1-V12 纠错L） ====================
+const MiniQR = (() => {
+  const SPECS = {
+    1:  [19,  7,  [[1, 19]],          []],
+    2:  [34,  10, [[1, 34]],          [6, 18]],
+    3:  [55,  15, [[1, 55]],          [6, 22]],
+    4:  [80,  20, [[1, 80]],          [6, 26]],
+    5:  [108, 26, [[1, 108]],         [6, 30]],
+    6:  [136, 18, [[2, 68]],          [6, 34]],
+    7:  [156, 20, [[2, 78]],          [6, 22, 38]],
+    8:  [194, 24, [[2, 97]],          [6, 24, 42]],
+    9:  [232, 30, [[2, 116]],         [6, 26, 46]],
+    10: [274, 18, [[2, 68], [2, 69]], [6, 28, 50]],
+    11: [324, 20, [[4, 81]],          [6, 30, 54]],
+    12: [370, 24, [[2, 92], [2, 93]], [6, 32, 58]]
+  };
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    GF_EXP[i] = x; GF_LOG[x] = i;
+    x <<= 1; if (x & 0x100) x ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+
+  const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  const rsGen = deg => {
+    let poly = [1];
+    for (let i = 0; i < deg; i++) {
+      const nxt = new Array(poly.length + 1).fill(0);
+      const a = GF_EXP[i];
+      for (let j = 0; j < poly.length; j++) {
+        nxt[j] ^= poly[j];
+        nxt[j + 1] ^= gfMul(poly[j], a);
+      }
+      poly = nxt;
+    }
+    return poly;
+  };
+  const rsEncode = (data, ecLen) => {
+    const gen = rsGen(ecLen);
+    const res = data.concat(new Array(ecLen).fill(0));
+    for (let i = 0; i < data.length; i++) {
+      const coef = res[i];
+      if (coef !== 0) {
+        for (let j = 1; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef);
+      }
+    }
+    return res.slice(data.length);
+  };
+  const getFormatBits = mask => {
+    const d = (1 << 3) | mask;
+    let rem = d;
+    for (let i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >> 9) & 1 ? 0x537 : 0);
+    return ((d << 10) | rem) ^ 0x5412;
+  };
+  const getVersionBits = ver => {
+    let rem = ver;
+    for (let i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >> 11) & 1 ? 0x1f25 : 0);
+    return (ver << 12) | rem;
+  };
+
+  function encode(text) {
+    const raw = Array.from(new TextEncoder().encode(text));
+    let ver = 0;
+    for (let v = 1; v <= 12; v++) {
+      const cap = SPECS[v][0];
+      const hdr = 4 + (v <= 9 ? 8 : 16);
+      if (hdr + raw.length * 8 <= cap * 8) { ver = v; break; }
+    }
+    if (!ver) throw new Error("数据过长，超出二维码容量");
+
+    const [cap, ecLen, blocksSpec, alignCoords] = SPECS[ver];
+    const bits = [];
+    const pushBits = (val, n) => { for (let i = n - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(4, 4);
+    pushBits(raw.length, ver <= 9 ? 8 : 16);
+    raw.forEach(b => pushBits(b, 8));
+    pushBits(0, Math.min(4, cap * 8 - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const codewords = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let v = 0;
+      for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+      codewords.push(v);
+    }
+    let pi = 0;
+    while (codewords.length < cap) { codewords.push(pi ? 0x11 : 0xec); pi ^= 1; }
+
+    const dataBlocks = [], ecBlocks = [];
+    let idx = 0;
+    for (const [cnt, sz] of blocksSpec) {
+      for (let k = 0; k < cnt; k++) {
+        const blk = codewords.slice(idx, idx + sz);
+        idx += sz;
+        dataBlocks.push(blk);
+        ecBlocks.push(rsEncode(blk, ecLen));
+      }
+    }
+    const interleaved = [];
+    const maxD = Math.max(...dataBlocks.map(b => b.length));
+    for (let i = 0; i < maxD; i++) for (const b of dataBlocks) if (i < b.length) interleaved.push(b[i]);
+    for (let i = 0; i < ecLen; i++) for (const b of ecBlocks) interleaved.push(b[i]);
+
+    const n = 4 * ver + 17;
+    const mat = Array.from({ length: n }, () => new Uint8Array(n));
+    const isFunc = Array.from({ length: n }, () => new Uint8Array(n));
+    const setFunc = (r, c, v) => { mat[r][c] = v ? 1 : 0; isFunc[r][c] = 1; };
+
+    for (const [fr, fc] of [[0, 0], [0, n - 7], [n - 7, 0]]) {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const r = fr + dr, c = fc + dc;
+          if (r >= 0 && r < n && c >= 0 && c < n) {
+            if (dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6) {
+              setFunc(r, c, Math.max(Math.abs(dr - 3), Math.abs(dc - 3)) !== 2);
+            } else setFunc(r, c, 0);
+          }
+        }
+      }
+    }
+    for (const r of alignCoords) {
+      for (const c of alignCoords) {
+        if ((r === 6 && c === 6) || (r === 6 && c === n - 7) || (r === n - 7 && c === 6)) continue;
+        for (let dr = -2; dr <= 2; dr++) {
+          for (let dc = -2; dc <= 2; dc++) {
+            setFunc(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+          }
+        }
+      }
+    }
+    for (let i = 8; i < n - 8; i++) {
+      if (!isFunc[6][i]) setFunc(6, i, i % 2 === 0);
+      if (!isFunc[i][6]) setFunc(i, 6, i % 2 === 0);
+    }
+    for (let i = 0; i < 9; i++) if (i !== 6) { setFunc(8, i, 0); setFunc(i, 8, 0); }
+    for (let i = 0; i < 8; i++) { setFunc(8, n - 1 - i, 0); setFunc(n - 1 - i, 8, 0); }
+    setFunc(n - 8, 8, 1);
+
+    if (ver >= 7) {
+      const vb = getVersionBits(ver);
+      for (let i = 0; i < 18; i++) {
+        const bit = (vb >> i) & 1;
+        const r = Math.floor(i / 3), c = n - 11 + (i % 3);
+        setFunc(r, c, bit); setFunc(c, r, bit);
+      }
+    }
+
+    const allBits = [];
+    for (const cw of interleaved) for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
+    let bi = 0, up = true, c = n - 1;
+    while (c > 0) {
+      if (c === 6) c--;
+      for (let step = 0; step < n; step++) {
+        const r = up ? (n - 1 - step) : step;
+        for (const dc of [0, -1]) {
+          const cc = c + dc;
+          if (!isFunc[r][cc]) mat[r][cc] = bi < allBits.length ? allBits[bi++] : 0;
+        }
+      }
+      up = !up; c -= 2;
+    }
+
+    const mask = 0;
+    for (let r = 0; r < n; r++) {
+      for (let cc = 0; cc < n; cc++) {
+        if (!isFunc[r][cc] && (r + cc) % 2 === 0) mat[r][cc] ^= 1;
+      }
+    }
+    const fb = getFormatBits(mask);
+    for (let i = 0; i < 6; i++) { const b = (fb >> i) & 1; mat[8][n - 1 - i] = b; mat[i][8] = b; }
+    mat[8][n - 7] = (fb >> 6) & 1; mat[7][8] = (fb >> 6) & 1;
+    mat[8][n - 8] = (fb >> 7) & 1; mat[8][8] = (fb >> 7) & 1;
+    mat[n - 7][8] = (fb >> 8) & 1; mat[8][7] = (fb >> 8) & 1;
+    for (let i = 9; i < 15; i++) { const b = (fb >> i) & 1; mat[n - 15 + i][8] = b; mat[8][14 - i] = b; }
+    return mat;
+  }
+
+  function drawToCanvas(canvas, text, size = 210) {
+    const mat = encode(text);
+    const n = mat.length;
+    const quiet = 3;
+    const total = n + quiet * 2;
+    const scale = Math.max(2, Math.floor(size / total));
+    const realSize = total * scale;
+    canvas.width = realSize;
+    canvas.height = realSize;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, realSize, realSize);
+    ctx.fillStyle = "#111827";
+    for (let r = 0; r < n; r++) {
+      for (let c = 0; c < n; c++) {
+        if (mat[r][c]) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+      }
+    }
+  }
+  return { drawToCanvas };
+})();
+
+// ==================== 极简 V2 进度压缩与二维码同步 ====================
+const HOST_KEY = "gongkao_custom_host_url";
+
+function showToast(text) {
+  const el = document.getElementById("toastBanner");
+  el.textContent = text;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+function encodeCompactV2() {
+  // 每个词用 2 bit：0=未学, 1=已掌握, 2=错1次, 3=错2次+
+  const byteLen = Math.ceil(allWordEntries.length / 4);
+  const bytes = new Uint8Array(byteLen);
+  allWordEntries.forEach((w, idx) => {
+    const st = progress.words[w.name];
+    let v = 0;
+    if (st) {
+      if (st.inWrongBook) v = (st.wrongCount || 1) >= 2 ? 3 : 2;
+      else if (st.mastered) v = 1;
+    }
+    bytes[idx >> 2] |= (v << ((idx & 3) * 2));
+  });
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  const b64url = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const dStr = (progress.todayDate || todayStr()).replace(/-/g, "").slice(2); // YYMMDD
+  const tCnt = progress.todayCount || 0;
+  const daysCnt = (progress.studyDays || []).length;
+  return `V2.${b64url}.${dStr}.${tCnt}.${daysCnt}`;
+}
+
+function applyImportedPayload(rawInput) {
+  let raw = (rawInput || "").trim();
+  // 如果扫描/粘贴的是带 #sync= 的完整网址，自动提取后面的短码
+  const hashIdx = raw.indexOf("#sync=");
+  if (hashIdx !== -1) raw = raw.slice(hashIdx + 6).trim();
+
+  if (raw.startsWith("V2.")) {
+    const parts = raw.split(".");
+    if (parts.length < 5) throw new Error("invalid V2");
+    const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const pad = b64.length % 4 ? "=".repeat(4 - (b64.length % 4)) : "";
+    const bin = atob(b64 + pad);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+
+    const newWords = {};
+    const now = Date.now();
+    allWordEntries.forEach((w, idx) => {
+      const byteIdx = idx >> 2;
+      if (byteIdx >= bytes.length) return;
+      const v = (bytes[byteIdx] >> ((idx & 3) * 2)) & 3;
+      if (v === 1) newWords[w.name] = { mastered: true, wrongCount: 0, inWrongBook: false, lastReview: now };
+      else if (v === 2) newWords[w.name] = { mastered: false, wrongCount: 1, inWrongBook: true, lastReview: now };
+      else if (v === 3) newWords[w.name] = { mastered: false, wrongCount: 2, inWrongBook: true, lastReview: now };
+    });
+
+    const dRaw = parts[2];
+    const parsedDate = dRaw.length === 6 ? `20${dRaw.slice(0,2)}-${dRaw.slice(2,4)}-${dRaw.slice(4,6)}` : todayStr();
+    const tCnt = parseInt(parts[3], 10) || 0;
+    const daysCnt = parseInt(parts[4], 10) || 0;
+
+    progress.words = newWords;
+    progress.todayDate = parsedDate;
+    progress.todayCount = parsedDate === todayStr() ? tCnt : 0;
+    // 保留或重建打卡天数计数
+    const existingDays = Array.isArray(progress.studyDays) ? progress.studyDays : [];
+    const targetDays = Math.max(existingDays.length, daysCnt);
+    const rebuiltDays = existingDays.slice();
+    if (targetDays > rebuiltDays.length) {
+      let filler = 1;
+      while (rebuiltDays.length < targetDays) {
+        const tag = `sync-day-${filler++}`;
+        if (!rebuiltDays.includes(tag)) rebuiltDays.push(tag);
+      }
+    }
+    progress.studyDays = rebuiltDays;
+    saveProgress();
+    renderList();
+    return true;
+  } else {
+    // 兼容旧版 V1 进度码
+    const decoded = decodeURIComponent(escape(atob(raw)));
+    const parsed = JSON.parse(decoded);
+    if (!parsed || typeof parsed.words !== "object") throw new Error("invalid V1");
+    progress.words = parsed.words || {};
+    progress.studyDays = Array.isArray(parsed.studyDays) ? parsed.studyDays : [];
+    progress.todayDate = parsed.todayDate || todayStr();
+    progress.todayCount = parsed.todayCount || 0;
+    saveProgress();
+    renderList();
+    return true;
+  }
+}
+
+function renderSyncQr() {
+  const shortCode = encodeCompactV2();
+  document.getElementById("syncCodeBox").value = shortCode;
+  document.getElementById("codeLenBadge").textContent = `仅 ${shortCode.length} 字符`;
+
+  const isHttp = location.protocol === "http:" || location.protocol === "https:";
+  const savedHost = (localStorage.getItem(HOST_KEY) || "").trim();
+  const hostRow = document.getElementById("hostUrlConfig");
+  const qrHint = document.getElementById("qrHintText");
+  const syncDesc = document.getElementById("syncDesc");
+
+  let qrPayload = shortCode;
+  if (isHttp) {
+    const baseUrl = location.origin + location.pathname;
+    qrPayload = `${baseUrl}#sync=${shortCode}`;
+    hostRow.style.display = "none";
+    syncDesc.textContent = "已生成「一扫即同步」专属二维码！用手机相机或微信扫下方二维码，打开网页即自动导入进度。";
+    qrHint.textContent = "📱 手机直接扫码打开，无需复制粘贴";
+  } else if (savedHost) {
+    const cleanBase = savedHost.split("#")[0];
+    qrPayload = `${cleanBase}#sync=${shortCode}`;
+    hostRow.style.display = "flex";
+    document.getElementById("customHostInput").value = savedHost;
+    syncDesc.textContent = "已绑定你的在线网址！用手机直接扫下方二维码，打开网页即自动同步进度。";
+    qrHint.textContent = "📱 手机扫码后将跳转至已绑定的在线版并自动同步";
+  } else {
+    hostRow.style.display = "flex";
+    syncDesc.textContent = "当前为本地离线文件模式。二维码内含极简短码（约60字符），若已部署 GitHub Pages 可在下方填入网址，开启「一扫直达自动同步」。";
+    qrHint.textContent = "💡 扫码得短码，或截图后在另一端点击「识别二维码图片」导入";
+  }
+
+  try {
+    MiniQR.drawToCanvas(document.getElementById("syncQrCanvas"), qrPayload, 210);
+  } catch (e) {
+    document.getElementById("syncMsg").textContent = "二维码生成提示：" + e.message;
+  }
+}
+
+function openSyncModal() {
+  document.getElementById("syncMsg").textContent = "";
+  renderSyncQr();
+  document.getElementById("syncModal").classList.add("open");
+}
+
+function closeSyncModal() {
+  document.getElementById("syncModal").classList.remove("open");
+}
+
+function saveCustomHost() {
+  const val = document.getElementById("customHostInput").value.trim();
+  if (val && !/^https?:\/\//i.test(val)) {
+    document.getElementById("syncMsg").textContent = "⚠️ 网址需以 https:// 或 http:// 开头";
+    return;
+  }
+  try {
+    if (val) localStorage.setItem(HOST_KEY, val);
+    else localStorage.removeItem(HOST_KEY);
+  } catch (e) {}
+  renderSyncQr();
+  document.getElementById("syncMsg").textContent = val ? "✅ 已绑定在线网址，二维码已升级为「一扫即同步」链接！" : "已切换回离线短码模式。";
+}
+
+function copySyncCode() {
+  const box = document.getElementById("syncCodeBox");
+  box.select();
+  try {
+    navigator.clipboard.writeText(box.value);
+    document.getElementById("syncMsg").textContent = "✅ 已复制极简短码！";
+  } catch (e) {
+    document.execCommand("copy");
+    document.getElementById("syncMsg").textContent = "✅ 已复制极简短码！";
+  }
+}
+
+function importSyncCode() {
+  const raw = document.getElementById("syncCodeBox").value.trim();
+  const msg = document.getElementById("syncMsg");
+  if (!raw) { msg.textContent = "请先粘贴短码或带同步参数的网址。"; return; }
+  try {
+    applyImportedPayload(raw);
+    renderSyncQr();
+    msg.textContent = "✅ 进度导入成功！已掌握与错题记录已同步。";
+    showToast("✅ 进度同步成功！");
+  } catch (e) {
+    msg.textContent = "❌ 格式无效，请确认完整复制了短码（以 V2. 开头）或旧版进度码。";
+  }
+}
+
+async function handleQrImageUpload(event) {
+  const file = event.target.files && event.target.files[0];
+  event.target.value = "";
+  if (!file) return;
+  const msg = document.getElementById("syncMsg");
+  if (!("BarcodeDetector" in window)) {
+    msg.textContent = "⚠️ 当前浏览器暂不支持直接识图，请用微信/系统相机扫二维码后，复制短码粘贴导入（或通过 GitHub Pages 扫码直达）。";
+    return;
+  }
+  try {
+    const detector = new BarcodeDetector({ formats: ["qr_code"] });
+    const bitmap = await createImageBitmap(file);
+    const results = await detector.detect(bitmap);
+    if (!results.length) {
+      msg.textContent = "❌ 未在图片中识别到清晰二维码，请重试。";
+      return;
+    }
+    applyImportedPayload(results[0].rawValue);
+    renderSyncQr();
+    msg.textContent = "✅ 二维码识别并导入成功！";
+    showToast("✅ 扫码同步成功！");
+  } catch (e) {
+    msg.textContent = "❌ 识别失败，请尝试直接用手机相机扫码或粘贴短码。";
+  }
+}
+
+function resetAllProgress() {
+  if (!confirm("确定要清空所有已掌握记录、错题本和打卡天数吗？此操作不可撤销。")) return;
+  progress = defaultProgress();
+  saveProgress();
+  renderList();
+  renderSyncQr();
+  document.getElementById("syncMsg").textContent = "已清空所有学习进度。";
+}
+
+// 启动时自动检测 URL 是否带有 #sync= 参数（实现手机扫码打开即自动同步）
+function checkAutoSyncFromHash() {
+  if (location.hash && location.hash.includes("sync=")) {
+    try {
+      applyImportedPayload(location.hash);
+      history.replaceState(null, "", location.pathname + location.search);
+      showToast("✅ 已通过二维码自动同步学习进度！");
+    } catch (e) {
+      showToast("⚠️ 二维码同步参数解析失败");
+    }
+  }
+}
+
+// 初始化
+checkAutoSyncFromHash();
+updateDashboardStats();
+renderList();
+</script>
+</body>
+</html>
